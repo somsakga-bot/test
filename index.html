@@ -587,7 +587,7 @@ const sumChk=rows=>rows.reduce((a,d)=>a+chk(d),0); // ผลรวม = 18 ร�
 const lbl=d=>d.race?'มาตรการป้องกันแข่งรถ: '+d.ritems.join(' · '):(d.symEx&&!d.types.length&&!d.other?'ตรวจสัมพันธ์ (ไม่นับ: ณ ที่ตั้งหน่วย)':[d.types.join(' · '),d.other].filter(Boolean).join(' › ')+(d.symEx?' (ตรวจสัมพันธ์ ณ ที่ตั้งหน่วย ไม่นับ)':''));
 // ===== มาตรการป้องกันแข่งรถ (เก็บข้อมูลในชีทแยก "แข่งรถ" ผ่าน Apps Script อีกตัว) =====
 // วาง URL ของ Apps Script Web App ตัวใหม่ (ไฟล์ code_race.gs) ตรงนี้
-const RAPI='https://script.google.com/macros/s/AKfycby1fXVnSc_-qsqGt1uUNM_Kn8LdX8i9HQuxrCwRLRHOXVdSBbfG4AR-_E0dPyNJu_zCtA/exec';
+const RAPI='https://script.google.com/macros/s/AKfycbxF5xMGjjUafLGFlKcj6Sm9-9Bbst7L7M_5vEkQBFPvBfBhzUEiGVaywBi0AckhFyowZw/exec';
 const RAPI_OK=/^https:\/\/script\.google\.com\//.test(RAPI);
 // [หัวข้อ, สี, หัวข้อย่อย[], ต้องระบุ]
 const RG=[
