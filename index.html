@@ -414,7 +414,7 @@ body.pr-race #tRbox{overflow:visible}
   </section>
 </div>
 </main>
-<footer>บังคับใช้กฎหมายเพื่อรักษาความสงบ สร้างความเชื่อมั่นป้องกันอาชญากรรม เพื่อสร้างสังคมที่ปลอดภัย<div style="font-size:.7rem;font-weight:400;opacity:.6">v20 (ปิดรับรายงาน)</div></footer>
+<footer>บังคับใช้กฎหมายเพื่อรักษาความสงบ สร้างความเชื่อมั่นป้องกันอาชญากรรม เพื่อสร้างสังคมที่ปลอดภัย<div style="font-size:.7rem;font-weight:400;opacity:.6">v23 (ปิดรับรายงาน)</div></footer>
 
 <div id="lb" role="dialog" aria-label="ดูภาพขยาย" onclick="if(event.target===this)closeLb()"><img id="lbi" alt="ภาพขยาย"><div id="lbc"></div><div class="nav"><button type="button" onclick="lbStep(-1)">&lt; ก่อนหน้า</button><button type="button" onclick="closeLb()">ปิด</button><button type="button" onclick="lbStep(1)">ถัดไป &gt;</button></div></div>
 <div id="pvBar" class="pvbar"><span>ตัวอย่างก่อนพิมพ์</span><button type="button" onclick="pvZoom(-.1)">− ย่อ</button><b id="pvPct">100%</b><button type="button" onclick="pvZoom(.1)">+ ขยาย</button><button type="button" onclick="pvSet(1)">100%</button><button type="button" onclick="pvFit()">พอดีหน้าจอ</button><button type="button" class="b-green" onclick="window.print()">พิมพ์</button><button type="button" onclick="closePv()">ปิดตัวอย่าง</button></div>
@@ -942,6 +942,26 @@ document.querySelectorAll('#pChips .chip').forEach(b=>b.onclick=()=>{per=b.datas
 // ----- เปรียบเทียบผลการตรวจตามตำแหน่ง (ผกก.สภ., รอง ผกก.ป, สวป., สวป.(ชมส.)) ทั้ง 11 สภ. -----
 const QPOS=['ผกก.สภ.','รอง ผกก.ป','สวป.','สวป.(ชมส.)'];
 const QCOL={'ผกก.สภ.':'#9b111e','รอง ผกก.ป':'#0077b6','สวป.':'#1b7f3b','สวป.(ชมส.)':'#f57c00'};
+// ผู้ดำรงตำแหน่งตัวจริง สภ.ละ 1 นาย: หน้าเปรียบเทียบตามตำแหน่งจะนับเฉพาะนายนี้ (คนอื่นที่ลงตำแหน่งนี้ = ลงผิดช่อง/ผิด สภ.)
+// ข้อมูลในชีทและยอดรวมหน้าอื่นไม่ถูกเปลี่ยน ถ้าเปลี่ยนตัวให้แก้ชื่อที่นี่ / ตำแหน่งที่ไม่ได้กำหนดไว้จะนับทุกคน
+const HOLDER={'สวป.':{
+ 'สภ.เมืองปราจีนบุรี':'พ.ต.ท.ถาวร แก้วมาเรือน','สภ.กบินทร์บุรี':'พ.ต.ต.นิธิโรจน์ ธนจันทร์มณี','สภ.ศรีมหาโพธิ':'พ.ต.ท.ณัฐวุฒิ ประกอบทรัพย์',
+ 'สภ.ประจันตคาม':'พ.ต.ท.ปฏิพัทธ์ อาทร','สภ.ศรีมโหสถ':'พ.ต.ท.กฤษฎิ์นิพัทธ์ จันทร์มาก','สภ.บ้านสร้าง':'พ.ต.ท.อำนาจ ยาหอม','สภ.นาดี':'พ.ต.ท.ธีรพงษ์ องอาจ',
+ 'สภ.ระเบาะไผ่':'พ.ต.ท.สวิช ปรึกษา','สภ.สระบัว':'พ.ต.ต.ทนงศักดิ์ ทรงประโคน','สภ.วังตะเคียน':'พ.ต.ท.สุบวร ยัติสาร','สภ.วังขอนแดง':'พ.ต.ท.แดน ชัยองอาจ'}};
+// ผู้ดำรงตำแหน่งเดิมที่ยังนับผลให้: แสดงชื่อสีเขียวพร้อมหมายเหตุ [ชื่อ, นับเฉพาะรายงานก่อนวันที่, หมายเหตุ]
+const PREV={'สวป.':{
+ 'สภ.กบินทร์บุรี':['พ.ต.ท.กฤษฎิ์นิพัทธ์ จันทร์มาก','2026-12-15','ก่อน 15 ธ.ค. 69'],
+ 'สภ.ประจันตคาม':['พ.ต.ท.สุทัศน์ ทองกล่อม','2026-12-15','ก่อน 15 ธ.ค. 69']}};
+const prevOf=(u,n)=>{const p=(PREV[qPos]||{})[u];return p&&sameName(p[0],n)?p:null};
+const isHolder=d=>{const h=(HOLDER[qPos]||{})[d.unit];if(!h||sameName(h,d.name))return true;const p=prevOf(d.unit,d.name);return !!p&&dOf(d)<p[1]};
+// แยกแถว/แท่งกราฟ: ผู้ดำรงตำแหน่งปัจจุบันของแต่ละ สภ. และผู้ดำรงตำแหน่งเดิม (ถ้ามี) เป็นคนละรายการ
+function posEntries(rows,units){
+  const out=[];
+  units.forEach(u=>{const p=(PREV[qPos]||{})[u],a=rows.filter(d=>d.unit===u),old=p?a.filter(d=>prevOf(u,d.name)):[];
+    out.push({u,label:u,rows:a.filter(d=>!old.includes(d))});
+    if(old.length)out.push({u,prev:p,label:innerWidth<700?u+' (เดิม)':[u,'('+p[2]+')'],rows:old})});
+  return out;
+}
 let qPos=QPOS[0],qPer='mon1';
 function openPos(p){qPos=p;show('vPos')}
 function posRange(){
@@ -961,15 +981,15 @@ function renderPos(){
   if(view!=='vPos'||!$('qDate').value)return;
   const rg=posRange(),[a,b]=rg||['',''],units=Object.keys(UNITS);
   $('qCtl').style.display=rg&&qPer!=='mon1'?'':'none';
-  const rows=DATA.filter(d=>(d.pos||'').trim()===qPos&&(!rg||((d.time||'').slice(0,10)>=a&&(d.time||'').slice(0,10)<=b)));
-  const cnt=units.map(u=>sumChk(rows.filter(d=>d.unit===u))),rep=units.map(u=>rows.filter(d=>d.unit===u).length),tot=cnt.reduce((x,y)=>x+y,0);
+  const rows=DATA.filter(d=>(d.pos||'').trim()===qPos&&isHolder(d)&&(!rg||((d.time||'').slice(0,10)>=a&&(d.time||'').slice(0,10)<=b)));
+  const E=posEntries(rows,units),cnt=E.map(e=>sumChk(e.rows)),rep=E.map(e=>e.rows.length),tot=cnt.reduce((x,y)=>x+y,0);
   $('qH').textContent='เปรียบเทียบผลการตรวจของ '+qPos+' ทั้ง '+units.length+' สภ.';
-  $('qTitle').textContent=(rg?{mon1:'รอบ 1 เดือน',day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน'}[qPer]+' ('+thDate(a)+(a!==b?' ถึง '+thDate(b):'')+')':'ข้อมูลทั้งหมด')+' รวม '+tot+' ครั้ง'+(rows.length?'':' - ไม่มีข้อมูลในช่วงนี้');
+  $('qTitle').textContent=(rg?{mon1:'รอบ 1 เดือน',day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน'}[qPer]+' ('+thDate(a)+(a!==b?' ถึง '+thDate(b):'')+')':'ข้อมูลทั้งหมด')+' รวม '+tot+' ครั้ง'+(rows.length?'':' - ไม่มีข้อมูลในช่วงนี้')+(HOLDER[qPos]?' (นับเฉพาะผู้ดำรงตำแหน่ง)':'');
   $('qPosChips').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.pos===qPos));
   $('qChips').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.p===qPer));
   if(charts.chQ)charts.chQ.destroy();
   const mx=Math.max(1,...cnt);
-  charts.chQ=new Chart($('chQ'),{type:'bar',data:{labels:units,datasets:[{label:qPos,data:cnt,backgroundColor:QCOL[qPos]||'#1f5fa8',borderRadius:4}]},
+  charts.chQ=new Chart($('chQ'),{type:'bar',data:{labels:E.map(e=>e.label),datasets:[{label:qPos,data:cnt,backgroundColor:E.map(e=>e.prev?'#8fd0a4':QCOL[qPos]||'#1f5fa8'),borderRadius:4}]},
     plugins:[{id:'qVal',afterDatasetsDraw(c){const cx=c.ctx,meta=c.getDatasetMeta(0);cx.save();cx.font='bold 14px Sarabun,sans-serif';cx.textBaseline='middle';
       meta.data.forEach((bar,i)=>{const t=cnt[i]+' ครั้ง',w=cx.measureText(t).width,h=Math.abs(bar.base-bar.y);
         cx.save();
@@ -982,10 +1002,10 @@ function renderPos(){
         }
         cx.restore()});
       cx.restore()}}],
-    options:{responsive:true,aspectRatio:1.6,animation:false,layout:{padding:{top:70}},plugins:{legend:{display:false}},
-      scales:{x:{ticks:{autoSkip:false,minRotation:90,maxRotation:90,color:'#9b111e',font:{weight:'bold',size:12}}},y:{beginAtZero:true,suggestedMax:Math.ceil(mx*1.15),ticks:{precision:0}}}}});
+    options:{responsive:true,aspectRatio:innerWidth<700?.85:1.6,animation:false,layout:{padding:{top:70}},plugins:{legend:{display:false}},
+      scales:{x:{ticks:{autoSkip:false,minRotation:90,maxRotation:90,color:'#9b111e',font:{weight:'bold',size:innerWidth<700?10:12}}},y:{beginAtZero:true,suggestedMax:Math.ceil(mx*1.15),ticks:{precision:0}}}}});
   $('tQ').innerHTML='<tr><th>สภ.</th><th>จำนวนรายงาน</th><th>จำนวนผลการตรวจ (ครั้ง)</th><th>ผู้รายงาน</th></tr>'
-    +units.map((u,i)=>`<tr><td>${esc(u)}</td><td>${rep[i]}</td><td><b>${cnt[i]}</b></td><td>${esc([...new Set(rows.filter(d=>d.unit===u).map(d=>d.name))].join(', '))||'-'}</td></tr>`).join('')
+    +E.map((e,i)=>{const g=e.prev?' style="color:#1b7f3b;font-weight:700"':'',nm=[...new Set(e.rows.map(d=>d.name))].map(n=>esc(n)+' <b>'+sumChk(e.rows.filter(d=>d.name===n)).toLocaleString('th-TH')+' ครั้ง</b>').join(', ')||'-';return `<tr><td${g}>${esc(e.u)}</td><td${g}>${rep[i]}</td><td${g}><b>${cnt[i]}</b></td><td${g}>${nm}${e.prev?' ('+esc(e.prev[2])+')':''}</td></tr>`}).join('')
     +`<tr class="tot"><td>รวมทุก สภ.</td><td>${rows.length}</td><td>${tot}</td><td></td></tr>`;
 }
 $('qDate').value=ymd(new Date());
