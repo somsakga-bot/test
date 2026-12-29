@@ -64,23 +64,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}
 th,td{border-bottom:1px solid #dde3ec;padding:6px;text-align:left;vertical-align:top}
 th{background:#f0f3f8}
 .pop img{width:84px;height:84px;object-fit:cover;border-radius:6px;margin:2px}
-#modal{display:none;position:fixed;left:50%;top:40px;transform:translateX(-50%);width:min(560px,94vw);max-height:90vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 10px 40px #0007;z-index:2000;border-top:5px solid var(--green)}
-#modal.on{display:block}
-#mh{background:var(--green);color:#fff;padding:10px 14px;cursor:move;display:flex;justify-content:space-between;touch-action:none;position:sticky;top:0}
-#mh button{background:#0006;padding:2px 10px}
-form{padding:14px;display:grid;gap:9px}
-label{font-weight:600;font-size:.9rem;display:grid;gap:3px}
 input,select,textarea{font:inherit;padding:8px;border:1px solid #b8c2d1;border-radius:8px;width:100%}
-#camLay{display:none;position:fixed;inset:0;background:#000;z-index:3000;flex-direction:column}
-#camLay.on{display:flex}
-#vid{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
-#camMsg{color:#9cf0b0;text-align:center;padding:6px;min-height:30px}
-.camBar{display:flex;align-items:center;justify-content:space-around;padding:14px 10px 24px;background:#111;color:#fff}
-.camBar button{padding:10px 12px}
-.shot{width:72px;height:72px;border-radius:50%;background:#fff;border:6px solid #ccc;padding:0}
-.vh{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.lbtn{display:inline-block;background:var(--blue);color:#fff;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600}
-.thumbs img{width:80px;height:80px;object-fit:cover;border-radius:8px;margin:3px}
 .hint{font-size:.85rem;color:#556}
 footer{background:#0b4d27;color:#9cf0b0;text-align:center;padding:16px;font-weight:700;font-size:1.1rem}
 @media(max-width:600px){header h1{font-size:1rem}.kpi b{font-size:1.2rem}#mapBox{height:340px}}
@@ -140,21 +124,6 @@ footer{background:#0b4d27;color:#9cf0b0;text-align:center;padding:16px;font-weig
 .mlg .mnote{grid-column:1/-1;justify-content:center;opacity:.7;margin-top:2px}
 @media(max-width:820px){.mlg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.mlg{grid-template-columns:1fr}}.mlg i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #fff;box-shadow:0 0 2px #000}
-.lbl{font-weight:600;font-size:.9rem;display:grid;gap:3px}
-.tbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 10px;max-height:260px;overflow:auto;border:1px solid #b8c2d1;border-radius:8px;padding:6px 8px;background:#fff}
-.tbox label{display:flex;align-items:center;gap:7px;font-size:.88rem;padding:3px 0;cursor:pointer}
-.tbox input{width:18px;height:18px;padding:0;flex:none;margin:0}
-.tbox input:disabled+span{opacity:.45}
-.busy{display:none;position:fixed;inset:0;z-index:99999;background:rgba(20,10,15,.62);align-items:center;justify-content:center;padding:20px}
-.busy.on{display:flex}
-.bbox{background:#fff;border-radius:14px;padding:22px 26px;text-align:center;max-width:340px;box-shadow:0 8px 30px #0008}
-.bbox #busyTxt{font-weight:700;font-size:1.05rem;color:#8c1c2b;margin-top:10px}
-.bbox small{display:block;margin-top:6px;color:#555}
-.spin{width:44px;height:44px;margin:0 auto;border:5px solid #e3d6d9;border-top-color:#8c1c2b;border-radius:50%;animation:spn .8s linear infinite}
-.busy.ok .spin{animation:none;border-color:#1b7f3b;position:relative}
-.busy.ok .spin::after{content:'✔';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#1b7f3b;font-size:24px;font-weight:700}
-.busy.ok #busyTxt{color:#1b7f3b}
-@keyframes spn{to{transform:rotate(360deg)}}
 /* ภาพบุคคลบนแบนเนอร์: กรอบวงรีแนวตั้ง ถัดจากโลโก้ */
 .hero .hl{position:absolute;left:12px;top:10px;display:flex;align-items:flex-start;gap:10px}
 .hero .hl .logo{position:static}
@@ -236,8 +205,6 @@ body.pv>*:not(#pvBar):not(script){max-width:1040px;margin-left:auto;margin-right
 .hero .hl{gap:4px}
 .hero .hl .pf{position:relative;align-items:center;width:auto}
 .hero .hl .pf figcaption{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;text-align:center;white-space:nowrap}
-.sv-note{margin:8px 0 0;color:#d00000;font-weight:700;text-align:center;font-size:.92rem}
-.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px;align-items:center}.pchips span{font-size:.85em;color:#555;width:100%}.pchips button{border:1px solid #1a3fd6;background:#eef2ff;color:#1a3fd6;border-radius:16px;padding:5px 10px;font-size:.88em;cursor:pointer}.pchips button:active{background:#1a3fd6;color:#fff}
 .arw{width:1em;height:1em;vertical-align:-.15em;margin-right:4px}
 #backBtn,.bk{display:inline-flex;align-items:center;justify-content:center}
 .psep{width:2px;align-self:stretch;background:#c5cfdd;margin:0 4px}
@@ -261,13 +228,6 @@ body.pv section{break-inside:auto}
 /* มาตรการป้องกันแข่งรถ */
 .b-race{background:#d35400}
 section.s-race{border-color:#d35400}
-#modal.race{border-top-color:#d35400}#modal.race #mh{background:#d35400}
-.rbox{border:1px solid #b8c2d1;border-radius:8px;padding:6px 8px;background:#fff;max-height:340px;overflow:auto}
-.rbox .rg{border-left:5px solid var(--gc);padding:3px 0 4px 8px;margin:4px 0}
-.rbox .rgh{font-weight:700;color:var(--gc);font-size:.92rem}
-.rbox .rgi{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 10px}
-.rbox label{display:flex;align-items:center;gap:7px;font-size:.88rem;font-weight:400;padding:3px 0;cursor:pointer}
-.rbox input{width:18px;height:18px;padding:0;flex:none;margin:0}
 #tR{border-collapse:separate;border-spacing:0;font-size:.74rem;width:100%}
 #tR th,#tR td{border-bottom:1px solid #d5dce6;border-right:1px solid #e3e8ef;padding:4px 3px;text-align:center}
 #tR th{background:#fbeee6;font-size:.7rem;vertical-align:bottom}
@@ -295,11 +255,22 @@ body.pr-race #tRbox{overflow:visible}
 @keyframes rbl{0%,100%{background:#ffb066;box-shadow:0 0 0 2px #ff6a00 inset}50%{background:transparent;box-shadow:none}}
 .rbl{animation:rbl 1s steps(1) infinite;border-radius:4px}
 .clg .rbl{padding:0 4px}
-#areaMsg{color:#d00000;font-weight:700;text-align:center;margin:4px 0}
-/* หมุดตำแหน่งปัจจุบัน ร้อยเวร 20 / สายตรวจเขต: เขียวสว่าง ขอบแดง */
-@keyframes livep{0%,100%{box-shadow:0 0 0 0 rgba(57,255,20,.9),0 0 4px #000}60%{box-shadow:0 0 0 10px rgba(57,255,20,0),0 0 4px #000}}
-.pin.live{width:24px;height:24px;background:#39ff14;border:3px solid #e00000;animation:livep 1.6s ease-out infinite}
-.mlg i.live{background:#39ff14!important;border:2px solid #e00000!important}
+/* หน้าสรุปรอบ 1 เดือน */
+.bar{grid-template-columns:repeat(3,minmax(0,220px))}
+@media(max-width:1100px){.closed{margin:12px 14px 0}}
+@media(max-width:640px){.bar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.closed{max-width:1072px;margin:12px auto 0;padding:9px 14px;border-radius:10px;background:#fff3cd;border:1px solid #e0b93a;color:#6b4a00;text-align:center;font-weight:600;font-size:.92rem;line-height:1.45}
+.closed.err{background:#fde8e8;border-color:#d00000;color:#a00000}
+.closed small{display:block;font-weight:400;font-size:.86rem}
+.kpi.k5{grid-template-columns:repeat(5,1fr)}@media(max-width:700px){.kpi.k5{grid-template-columns:repeat(2,1fr)}}
+#vMon .ctl2 input{width:150px}#vMon .ctl2 select{width:auto}
+.tmon th,.tmon td{text-align:center}.tmon .l{text-align:left}
+.tmon th{font-size:.82rem;vertical-align:bottom}
+.tmon td.u,.tmon td.u b{color:#9b111e;font-weight:700}.tmon td.n{color:#0b3d91;font-weight:700}.tmon td.t{color:#d00000;font-weight:700}
+.tmon td small{font-weight:400;color:#556}
+.tmon td.det{font-size:.82rem;line-height:1.45;min-width:220px}
+.tmon tr.tot td{background:#fff3cd;color:#d00000;font-weight:700}
+@media print{.tmon{font-size:.72rem}.tmon thead{display:table-header-group}#vMon .scr{overflow:visible!important}}
 </style>
 </head>
 <body>
@@ -311,20 +282,36 @@ body.pr-race #tRbox{overflow:visible}
 </div>
 <div class="bar">
   <button id="backBtn" onclick="back()">หน้าแรก</button>
-  <button class="b-green" onclick="openForm()">บันทึกรายงานการออกตรวจ</button>
-  <button class="b-race" onclick="openForm(null,'race')">บันทึกรายงานป้องกันแข่งรถ</button>
+  <button class="b-vio" onclick="show('vMon')">สรุปผลรอบ 1 เดือน</button>
   <div class="dt" id="dtBox" aria-live="off"><span id="dtDate">-</span><span id="dtTime">-</span></div>
   <button class="b-or" onclick="show('vSum')">สรุปผลรวมทุกหน่วย</button>
   <button class="b-green" onclick="openPer()">สรุปรายบุคคล</button>
-  <button class="b-vio" onclick="show('vEdit')">แก้ไขข้อมูล</button>
   <button class="b-blue" onclick="openPv()">พิมพ์รายงาน</button>
 </div>
+<div id="note" class="closed" role="status">กำลังโหลดข้อมูลจาก Google Sheet...</div>
 <main>
+<div id="vMon" class="view">
+  <section class="s-stat"><h2 style="text-align:center">สรุปผลการปฏิบัติรอบ 1 เดือน</h2>
+    <div class="noprint ctl2" style="margin-bottom:8px"><label>ตั้งแต่ <input type="date" id="mFrom"></label><label>ถึง <input type="date" id="mTo"></label><button type="button" class="b-blue" onclick="resetMon()">1-31 ธ.ค. 69</button></div>
+    <h3 id="mTitle" style="text-align:center"></h3>
+    <div class="kpi k5" id="mKpi"></div>
+  </section>
+  <section class="s-top"><h2>ผลการปฏิบัติของแต่ละ สภ.</h2>
+    <div style="position:relative;height:420px"><canvas id="chM" style="max-height:none"></canvas></div>
+    <div class="scr" style="overflow:auto;margin-top:12px"><table id="tM" class="tmon"></table></div>
+  </section>
+  <section class="s-map"><h2 style="text-align:center">ผลการปฏิบัติของผู้รายงานทุกคน</h2>
+    <div class="noprint ctl2" style="margin-bottom:8px"><select id="mUnit" aria-label="เลือกหน่วย"></select><select id="mSort" aria-label="เรียงลำดับ"><option value="tot">เรียงตามผลรวมมากไปน้อย</option><option value="unit">เรียงตาม สภ.</option><option value="days">เรียงตามจำนวนวันที่รายงาน</option></select></div>
+    <div class="scr" style="overflow:auto"><table id="tMP" class="tmon"></table></div>
+    <p class="hint">ผลการตรวจ = จำนวนรายการตรวจที่นับผล (22 รายการ + การตรวจอื่นๆ) ใช้เกณฑ์เดียวกับหน้าอื่น ส่วนป้องกันแข่งรถนับจากรายงานป้องกันแข่งรถเท่านั้น</p>
+    <div class="noprint ctl2" style="margin-top:12px"><button type="button" class="b-blue" onclick="openPv()">พิมพ์รายงาน</button></div>
+  </section>
+</div>
 <div id="vHome" class="view on">
   <section class="s-top">
     <h2>เลือกหน่วยรายงาน</h2>
     <div class="chips u4" id="chips"></div>
-    <div class="kpi"><div><b id="k1">0</b>รายงานทั้งหมดของหน่วย</div><div><b id="k2">0</b>รายงานวันนี้<small id="k2s" style="display:block;font-size:.72em;opacity:.85"></small></div><div><b id="k3">0</b>ผู้รายงาน</div><a class="k-order" href="คำสั่ง-ตร-ป้องกันอบายมุข.pdf" target="_blank" rel="noopener"><b>⚖</b>คำสั่ง ตร.การบกพร่อง<br>ในการป้องกันอบายมุข</a></div>
+    <div class="kpi"><div><b id="k1">0</b>รายงานของหน่วย<br>(รอบ 1 เดือน)</div><div><b id="k2">0</b>ผลการตรวจ (ครั้ง)<br>(รอบ 1 เดือน)</div><div><b id="k3">0</b>ผู้รายงาน (คน)<br>(รอบ 1 เดือน)</div><a class="k-order" href="คำสั่ง-ตร-ป้องกันอบายมุข.pdf" target="_blank" rel="noopener"><b>⚖</b>คำสั่ง ตร.การบกพร่อง<br>ในการป้องกันอบายมุข</a></div>
   </section>
   <section class="s-map">
     <h2>แผนที่สถานการณ์ การออกตรวจ</h2>
@@ -334,7 +321,7 @@ body.pr-race #tRbox{overflow:visible}
   <section class="s-stat">
     <h2>สถิติการรายงานของผู้รายงานแต่ละราย - <span id="stU"></span></h2>
     <canvas id="chU"></canvas>
-    <h3>จำนวนครั้งการตรวจอื่นๆ (เฉพาะวันนี้)</h3>
+    <h3>จำนวนครั้งการตรวจอื่นๆ (รอบ 1 เดือน)</h3>
     <div style="overflow:auto"><table id="tU2"></table></div>
   </section>
   <section class="s-race">
@@ -342,8 +329,9 @@ body.pr-race #tRbox{overflow:visible}
     <div class="noprint ctl">
       <select id="rUnit" aria-label="เลือกหน่วยรายงาน"></select>
       <div class="chips" id="rChips" style="justify-content:center">
+        <button type="button" class="chip on" data-p="mon1">รอบ 1 เดือน</button>
         <button type="button" class="chip" data-p="all">ทั้งหมด</button>
-        <button type="button" class="chip on" data-p="day">รายวัน</button>
+        <button type="button" class="chip" data-p="day">รายวัน</button>
         <button type="button" class="chip" data-p="week">รายสัปดาห์</button>
         <button type="button" class="chip" data-p="month">รายเดือน</button>
       </div>
@@ -366,7 +354,8 @@ body.pr-race #tRbox{overflow:visible}
   <section class="s-stat"><h2>สรุปผลการตรวจของทุกหน่วยรายงาน</h2>
     <div class="noprint ctl" style="margin-bottom:8px">
       <div class="chips" id="sChips" style="justify-content:center">
-        <button type="button" class="chip on" data-p="all">ทั้งหมด</button>
+        <button type="button" class="chip on" data-p="mon1">รอบ 1 เดือน</button>
+        <button type="button" class="chip" data-p="all">ทั้งหมด</button>
         <button type="button" class="chip" data-p="day">รายวัน</button>
         <button type="button" class="chip" data-p="week">รายสัปดาห์</button>
         <button type="button" class="chip" data-p="month">รายเดือน</button>
@@ -388,8 +377,9 @@ body.pr-race #tRbox{overflow:visible}
     <div class="noprint ctl">
       <div class="chips" id="qPosChips" style="justify-content:center"></div>
       <div class="chips" id="qChips" style="justify-content:center">
+        <button type="button" class="chip on" data-p="mon1">รอบ 1 เดือน</button>
         <button type="button" class="chip" data-p="all">ทั้งหมด</button>
-        <button type="button" class="chip on" data-p="day">รายวัน</button>
+        <button type="button" class="chip" data-p="day">รายวัน</button>
         <button type="button" class="chip" data-p="week">รายสัปดาห์</button>
         <button type="button" class="chip" data-p="month">รายเดือน</button>
       </div>
@@ -407,8 +397,9 @@ body.pr-race #tRbox{overflow:visible}
     <div class="noprint ctl">
       <select id="pUnit" aria-label="หน่วยรายงาน"></select>
       <div class="chips" id="pChips">
+        <button type="button" class="chip on" data-p="mon1">รอบ 1 เดือน</button>
         <button type="button" class="chip" data-p="all">ทั้งหมด</button>
-        <button type="button" class="chip on" data-p="day">รายวัน</button>
+        <button type="button" class="chip" data-p="day">รายวัน</button>
         <button type="button" class="chip" data-p="week">รายสัปดาห์</button>
         <button type="button" class="chip" data-p="month">รายเดือน</button>
       </div>
@@ -422,56 +413,15 @@ body.pr-race #tRbox{overflow:visible}
     <div class="noprint ctl2" style="margin-top:12px"><button type="button" class="bk" onclick="back()"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ย้อนกลับ</button><button type="button" class="b-blue" onclick="openPv()">พิมพ์รายงาน</button></div>
   </section>
 </div>
-<div id="vEdit" class="view">
-  <section class="s-top"><h2>แก้ไขข้อมูล - <span id="edU"></span></h2><div style="overflow:auto"><table id="tE"></table></div>
-    <div class="noprint ctl2" style="margin-top:12px"><button type="button" class="bk" onclick="back()"><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ย้อนกลับ</button></div></section>
-</div>
 </main>
-<footer>บังคับใช้กฎหมายเพื่อรักษาความสงบ สร้างความเชื่อมั่นป้องกันอาชญากรรม เพื่อสร้างสังคมที่ปลอดภัย<div style="font-size:.7rem;font-weight:400;opacity:.6">v19</div></footer>
+<footer>บังคับใช้กฎหมายเพื่อรักษาความสงบ สร้างความเชื่อมั่นป้องกันอาชญากรรม เพื่อสร้างสังคมที่ปลอดภัย<div style="font-size:.7rem;font-weight:400;opacity:.6">v20 (ปิดรับรายงาน)</div></footer>
 
 <div id="lb" role="dialog" aria-label="ดูภาพขยาย" onclick="if(event.target===this)closeLb()"><img id="lbi" alt="ภาพขยาย"><div id="lbc"></div><div class="nav"><button type="button" onclick="lbStep(-1)">&lt; ก่อนหน้า</button><button type="button" onclick="closeLb()">ปิด</button><button type="button" onclick="lbStep(1)">ถัดไป &gt;</button></div></div>
-<div id="camLay"><video id="vid" playsinline muted autoplay></video>
-  <div id="camMsg"></div>
-  <div class="camBar"><button type="button" onclick="closeCam()">ปิดกล้อง</button><button type="button" id="flipBtn" onclick="flipCam()">สลับกล้อง</button><button type="button" class="shot" onclick="shoot()" aria-label="ถ่ายภาพ"></button><span id="camCnt"></span></div></div>
 <div id="pvBar" class="pvbar"><span>ตัวอย่างก่อนพิมพ์</span><button type="button" onclick="pvZoom(-.1)">− ย่อ</button><b id="pvPct">100%</b><button type="button" onclick="pvZoom(.1)">+ ขยาย</button><button type="button" onclick="pvSet(1)">100%</button><button type="button" onclick="pvFit()">พอดีหน้าจอ</button><button type="button" class="b-green" onclick="window.print()">พิมพ์</button><button type="button" onclick="closePv()">ปิดตัวอย่าง</button></div>
-<div id="busy" class="busy" role="alert" aria-live="assertive"><div class="bbox"><div class="spin" id="busySpin"></div><div id="busyTxt"></div><small id="busySub">กรุณารอสักครู่ อย่าปิดหรือรีเฟรชหน้านี้</small></div></div>
-<div id="modal" role="dialog" aria-label="ฟอร์มรายงาน">
-  <div id="mh"><span id="mt">บันทึกรายงานการตรวจ</span><button type="button" onclick="closeForm()">ปิด</button></div>
-  <form id="f" onsubmit="save(event)">
-    <label>หน่วยรายงาน<select id="fUnit" required></select></label>
-    <label>ผู้รายงาน (ตำแหน่ง)<select id="fPos" required></select></label>
-    <input id="fPosX" placeholder="ระบุเขต เช่น สายตรวจเขต 1" style="display:none">
-    <label>ยศ ชื่อ นามสกุล<input id="fName" list="nameList" autocomplete="off" required><datalist id="nameList"></datalist></label>
-    <div id="pplChips" class="pchips"></div>
-    <label>เบอร์โทร<input id="fTel" type="tel" list="telList" autocomplete="off" required><datalist id="telList"></datalist></label>
-    <label>ชื่อผู้บันทึกข้อมูล (บังคับ)<input id="fRec" required></label>
-    <div class="lbl" id="tBoxL">การตรวจ 22 รายการ <small id="tCnt" style="font-weight:400;color:#555">(เลือกได้เพียง 1 รายการ)</small><div id="fTypeBox" class="tbox"></div><input id="fType" type="text" tabindex="-1" aria-hidden="true" style="display:none"></div>
-    <div class="lbl" id="rBoxL" style="display:none">หัวข้อมาตรการป้องกันแข่งรถ <small id="rCnt" style="font-weight:400;color:#555">(เลือกได้เพียง 1 รายการ)</small><div id="rBox" class="rbox"></div><input id="fRace" type="text" tabindex="-1" aria-hidden="true" style="display:none"><label id="lRDet" style="display:none;margin-top:6px">ดำเนินคดี (ระบุ)<input id="fRDet" placeholder="ระบุข้อหา / รายละเอียดการดำเนินคดี"></label></div>
-    <label id="lSub">การตรวจอื่นๆ<select id="fSub"></select></label>
-    <label id="lVeh" style="display:none">ประเภทรถที่ตรวจยึด<select id="fVeh"><option value="">- เลือก -</option><option value="รถ จยย.">รถ จยย.</option><option value="รถยนต์">รถยนต์</option></select></label>
-    <label id="lDet">ระบุ<input id="fDet" required></label>
-    <label>สถานที่<input id="fPlace" required></label>
-    <div>
-      <button type="button" class="b-blue" id="camBtn" onclick="openCam()">บันทึกภาพ (เปิดกล้อง)</button>
-      <div class="thumbs" id="th"></div>
-      <div class="hint" id="dbg" style="color:#8c1c2b"></div>
-      <label>เลขพิกัด (อัตโนมัติ)<input id="fCoord" readonly placeholder="ได้อัตโนมัติเมื่อเปิดกล้อง"></label>
-    <label>สถานที่ถ่ายภาพ (อัตโนมัติ)<input id="fGeo" readonly placeholder="ระบบค้นหาชื่อสถานที่จากพิกัดให้เอง"></label>
-    <div id="areaMsg"></div>
-    <div class="hint" id="gps">พิกัดจะบันทึกอัตโนมัติเมื่อถ่ายภาพ (สูงสุด 4 ภาพต่อจุด ภาพจะถูกย่อให้ต่ำกว่า 3 MB)</div>
-    </div>
-    <label id="lRes">ผลการตรวจสอบเหตุ (ระบุ)<select id="fResSel" class="ph"></select><textarea id="fRes" rows="2"></textarea></label>
-    <label id="lArr">การจับกุม (ระบุ)<select id="fArrSel" class="ph"></select><textarea id="fArr" rows="2"></textarea></label>
-    <button class="b-green" id="sv">บันทึกข้อมูล</button>
-    <p class="sv-note">บันทึกครั้งต่อไปต้องมีระยะห่าง ไม่น้อยกว่า 2 นาที</p>
-  </form>
-</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-// ===== ตั้งค่า: วาง URL ของ Apps Script Web App ตรงนี้ =====
-const API = 'https://script.google.com/macros/s/AKfycbwvZDUpxfVbv9wtJKG4_DCUdPRxXBau8js6UjqHXSDil-Pz_DZFjsPJIBglafzwtNmZ/exec';
 // [lat, lng, zoom] - สภ.ที่ผู้ใช้ระบุพิกัดมาแล้ว 4 แห่ง ส่วนที่เหลือเป็นค่าประมาณ ปรับได้
 const UNITS = {
  'สภ.เมืองปราจีนบุรี':[14.0548269,101.3626319,15],'สภ.กบินทร์บุรี':[13.9481081,101.7121628,15],
@@ -480,7 +430,6 @@ const UNITS = {
  'สภ.นาดี':[14.1111782,101.7856721,15],
  'สภ.ระเบาะไผ่':[13.861521,101.5445051,15],'สภ.สระบัว':[13.835702,101.664056,15],
  'สภ.วังตะเคียน':[13.8456708,101.8663233,15],'สภ.วังขอนแดง':[14.2219875,101.8922744,15]};
-const POS=['ผกก.สภ.','รอง ผกก.ป','รอง ผกก.สส.','รอง ผกก.สอบสวน','สวป.','สวป.(ชมส.)','สว.สส.','สว.สอบสวน','ร้อยเวร 20','ร้อยเวร 30','สายตรวจจราจร','สายตรวจเขต...ระบุ','ชุดสืบสวน'];
 // ----- การตรวจ 22 รายการ (ชื่อ, กลุ่มสี, ป้ายช่องระบุ, บังคับระบุ) -----
 const GCOL={org:'#f57c00',blue:'#0077b6',dred:'#9b111e',grn:'#1b7f3b',pur:'#7b2cbf',pink:'#e0408a',oth:'#1a3fd6',fac:'#00897b',pit:'#795548',sym:'#b8860b'};
 const GHUE={org:[28,100],blue:[201,100],dred:[355,78],grn:[140,62],pur:[273,60],pink:[333,72],oth:[228,75],fac:[174,100],pit:[16,25],sym:[43,90]};
@@ -585,10 +534,7 @@ const pcol=d=>{if(!d.types.length)return GCOL.oth;const t=TYPES.find(x=>x[0]===d
 const chk=d=>d.types.filter(t=>TNAMES.includes(t)).length+(d.other?1:0);
 const sumChk=rows=>rows.reduce((a,d)=>a+chk(d),0); // ผลรวม = 18 รายการ + การตรวจอื่นๆ
 const lbl=d=>d.race?'มาตรการป้องกันแข่งรถ: '+d.ritems.join(' · '):(d.symEx&&!d.types.length&&!d.other?'ตรวจสัมพันธ์ (ไม่นับ: ณ ที่ตั้งหน่วย)':[d.types.join(' · '),d.other].filter(Boolean).join(' › ')+(d.symEx?' (ตรวจสัมพันธ์ ณ ที่ตั้งหน่วย ไม่นับ)':''));
-// ===== มาตรการป้องกันแข่งรถ (เก็บข้อมูลในชีทแยก "แข่งรถ" ผ่าน Apps Script อีกตัว) =====
-// วาง URL ของ Apps Script Web App ตัวใหม่ (ไฟล์ code_race.gs) ตรงนี้
-const RAPI='https://script.google.com/macros/s/AKfycbxZUDLs4IiVKLMi6AQs2aAulHpkQrRLz5AJs7qAMy1e3Sq5gYLEzY2YglYnOUcRsXCMJg/exec';
-const RAPI_OK=/^https:\/\/script\.google\.com\//.test(RAPI);
+// ===== มาตรการป้องกันแข่งรถ =====
 // [หัวข้อ, สี, หัวข้อย่อย[], ต้องระบุ]
 const RG=[
  ['ว.10 จุดเสี่ยงแข่งรถ','#c0392b',[]],
@@ -624,18 +570,13 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const opt=(a,v=a)=>`<option value="${esc(v)}">${esc(a)}</option>`;
 
 // ----- เริ่มต้น -----
-$('fUnit').innerHTML=Object.keys(UNITS).map(u=>opt(u)).join('');
-$('fPos').innerHTML=opt('- เลือก -','')+POS.map(p=>opt(p)).join('');
-$('fTypeBox').innerHTML=TYPES.map(t=>`<label class="gc-${t[5]}"><input type="checkbox" value="${esc(t[0])}"><span>${esc(t[0])}</span></label>`).join('');
-$('fTypeBox').addEventListener('change',e=>{const t=e.target;if(t&&t.checked)$('fTypeBox').querySelectorAll('input').forEach(c=>{if(c!==t)c.checked=false});$('fType').value=[...$('fTypeBox').querySelectorAll('input:checked')].map(c=>c.value).join('|');applyType()});
-$('fSub').innerHTML=opt('- ไม่มี -','')+OTHERS.map(o=>opt(o[2],o[0])).join('');
 $('chips').innerHTML=Object.keys(UNITS).map(u=>`<button class="chip" data-u="${u}" onclick="setUnit('${u}')">${u}</button>`).join('');
 map=L.map('map').setView([14.05,101.55],10);
 const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'}).addTo(map);
 const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'OSM'});
 L.control.layers({'ภาพดาวเทียม':sat,'แผนที่ถนน':osm}).addTo(map);
-lay=L.layerGroup().addTo(map);const liveLay=L.layerGroup().addTo(map);
-$('mapLg').innerHTML=[['org','การอบรมปล่อยแถวสายตรวจ'],['blue','ตรวจจุดเสี่ยง (ธนาคาร ร้านทอง ปั๊มน้ำมัน ฯลฯ)'],['dred','จุดตรวจ ว.43 / จุดสกัด'],['grn','stop walk & talk / ว.10 / cctv / ประวัติกลุ่มเสี่ยง / ยึดรถ / ปิดล้อม'],['pur','ตีวงสุรา'],['pink','ประชุมวิเคราะห์อาชญากรรม'],['fac','เฝ้าระวังโรงงาน 105 / 106'],['pit','บ่อขยะ/บ่อดิน/บ่อร้าง'],['sym','ตรวจสัมพันธ์'],['oth','การตรวจอื่นๆ']].map(([g,t])=>`<span><i style="background:${GCOL[g]}"></i>${t}</span>`).join('')+'<span class="mnote">(แผนที่แสดงหมุดย้อนหลัง 3 วัน)</span>';
+lay=L.layerGroup().addTo(map);const dots=L.canvas({padding:.3});
+$('mapLg').innerHTML=[['org','การอบรมปล่อยแถวสายตรวจ'],['blue','ตรวจจุดเสี่ยง (ธนาคาร ร้านทอง ปั๊มน้ำมัน ฯลฯ)'],['dred','จุดตรวจ ว.43 / จุดสกัด'],['grn','stop walk & talk / ว.10 / cctv / ประวัติกลุ่มเสี่ยง / ยึดรถ / ปิดล้อม'],['pur','ตีวงสุรา'],['pink','ประชุมวิเคราะห์อาชญากรรม'],['fac','เฝ้าระวังโรงงาน 105 / 106'],['pit','บ่อขยะ/บ่อดิน/บ่อร้าง'],['sym','ตรวจสัมพันธ์'],['oth','การตรวจอื่นๆ']].map(([g,t])=>`<span><i style="background:${GCOL[g]}"></i>${t}</span>`).join('')+'<span class="mnote">(แผนที่แสดงรายงานรอบ 1 เดือน: 300 รายการล่าสุดเป็นหมุด รายการก่อนหน้าเป็นจุดสี)</span>';
 
 function doFocus(){if(!latestFocus)return;focusId=latestFocus.id;map.setView([latestFocus.la,latestFocus.ln],15)}
 const BACK_HTML='<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ย้อนกลับ';
@@ -643,16 +584,103 @@ function setBackLbl(){const b=$('backBtn');if(b)b.innerHTML=view==='vHome'?'ห�
 function show(v){view=v;setBackLbl();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));window.scrollTo(0,0);if(v==='vHome')setTimeout(()=>{map.invalidateSize();doFocus()},50);render()}
 function back(){if($('mapBox').classList.contains('full'))return fs();if(view==='vPos')return show('vSum');if(view!=='vHome')show('vHome')}
 function fs(){const b=$('mapBox');b.classList.toggle('full');$('fsBtn').textContent=b.classList.contains('full')?'ย่อกลับ':'ขยายเต็มจอ';setTimeout(()=>map.invalidateSize(),50)}
-function setUnit(u){cur=u;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.u===u));const c=UNITS[u];map.setView([c[0],c[1]],c[2]);focusId=null;render()}
+const PH=d=>[1,2,3,4,5,6,7,8,9,10].map(i=>d['p'+i]).filter(Boolean);
+function setUnit(u){cur=u;document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('on',c.dataset.u===u));const c=UNITS[u];map.setView([c[0],c[1]],c[2]);focusId=null;render()}
 
-const fixTel=v=>{v=String(v||'').trim();return /^[1-9]\d{8}$/.test(v)?'0'+v:v};
+// อ่านข้อมูลจาก Google Sheet อย่างเดียว ไม่มีการส่งข้อมูลกลับ (ปิดรับรายงานแล้ว)
+// แหล่งข้อมูล: ชีทต้องเปิดแชร์แบบ "ทุกคนที่มีลิงก์ดูได้" [รหัสชีท, gid ของแท็บ, ชื่อที่แสดง]
+const SRC_CHK=[['1hwuMq_7Gv-fefkHRDyK5IM7TcUWSjfJrQqf5PAg0nrU','936776941','ระบบรายงานสายตรวจ-2 (รายงาน)']];
+const SRC_RACE=[['1c1kkIUQzw2ck40a-Ly5BhKx-TDyX-ThJemWrcKpYxMc','0','มาตรการแข่งรถ-2'],['1hwuMq_7Gv-fefkHRDyK5IM7TcUWSjfJrQqf5PAg0nrU','1651912727','ระบบรายงานสายตรวจ-2 (แข่งรถ)']];
+// หัวคอลัมน์ในชีท -> ชื่อที่ใช้ในโปรแกรม (หัวภาษาอังกฤษใช้ได้ตรงตัว) เบอร์โทรไม่ถูกนำมาใช้
+const HEAD={'รหัส':'id','วันเวลาบันทึก':'time','สภ.':'unit','ตำแหน่งผู้รายงาน':'pos','ยศชื่อนามสกุล':'name','ประเภทการตรวจ':'type','รายละเอียดการตรวจ':'tdetail','สถานที่':'place','ละติจูด':'lat','ลองจิจูด':'lng','ผลตรวจสอบเหตุ':'result','การจับกุม':'arrest','สถานที่ถ่ายภาพ (อัตโนมัติ)':'geo','หัวข้อย่อยการตรวจ':'sub'};
+for(let i=1;i<=10;i++)HEAD['ภาพ '+i]='p'+i;
+function parseCSV(t){
+  const out=[];let row=[],c='',q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"')q=true;
+    else if(ch===','){row.push(c);c=''}
+    else if(ch==='\n'){row.push(c);out.push(row);row=[];c=''}
+    else if(ch!=='\r')c+=ch}
+  if(c||row.length){row.push(c);out.push(row)}
+  return out;
+}
+async function readSheet([id,gid,label]){
+  const r=await fetch('https://docs.google.com/spreadsheets/d/'+id+'/export?format=csv&gid='+gid,{credentials:'omit'});
+  if(!r.ok||!/csv/.test(r.headers.get('content-type')||''))throw new Error(label);
+  const v=parseCSV((await r.text()).replace(/^\uFEFF/,''));if(v.length<2)return[];
+  const h=v[0].map(x=>HEAD[x.trim()]||x.trim());
+  if(!h.includes('unit')||!h.includes('time'))throw new Error(label);
+  return v.slice(1).map(a=>{const o={};h.forEach((k,i)=>{if(k&&k!=='tel')o[k]=a[i]??''});if(/^\d{1,2}$/.test(o.pos))o.pos='สายตรวจเขต '+o.pos;return o}).filter(o=>o.unit&&o.time);
+}
+// อ่านทุกแหล่ง ถ้ารายการเดียวกัน (รหัส+เวลา) ซ้ำกันในชีทหรืออยู่หลายชีท ให้นับครั้งเดียว
+let errs=[];
+async function readAll(src){
+  const res=await Promise.allSettled(src.map(readSheet)),seen=new Set(),out=[];
+  res.forEach((r,i)=>{if(r.status!=='fulfilled'){errs.push(src[i][2]);return}
+    r.value.forEach(o=>{const k=o.id+'|'+o.time;if(o.id&&seen.has(k))return;seen.add(k);out.push(o)})});
+  return out;
+}
 async function load(){
-  const rp=RAPI_OK?fetch(RAPI+'?t='+Date.now()).then(r=>r.json()).catch(()=>null):Promise.resolve(null);
-  try{const r=await fetch(API+'?t='+Date.now());DATA=await r.json();DATA.forEach(d=>{d.tel=fixTel(d.tel);norm(d)});clusterNames();applySymEx()}catch(e){DATA=[]}
-  try{const rd=await rp;RDATA=Array.isArray(rd)?rd:[];RDATA.forEach(d=>{d.tel=fixTel(d.tel);rnorm(d);d.name=canonName(d.unit,d.name)})}catch(e){RDATA=[]}
-  render()}
-const post=(b,url)=>fetch(url||API,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
-const pw=()=>sessionStorage.pw||(sessionStorage.pw=prompt('กรอกรหัสผ่านผู้บันทึกข้อมูล')||'');
+  $('note').className='closed';$('note').textContent='กำลังโหลดข้อมูลจาก Google Sheet... (ข้อมูลทั้งเดือนอาจใช้เวลาสักครู่)';
+  errs=[];[DATA,RDATA]=await Promise.all([readAll(SRC_CHK),readAll(SRC_RACE)]);
+  DATA.forEach(norm);clusterNames();applySymEx();
+  RDATA.forEach(d=>{rnorm(d);d.name=canonName(d.unit,d.name)});
+  const last=lastDay();['pDate','sDate','qDate','rDate'].forEach(i=>$(i).value=last);
+  setMon();renderNote();render();
+}
+// ----- รอบสรุปผล 1 เดือน: เปลี่ยนรอบได้ที่บรรทัดนี้ (ปี ค.ศ.-เดือน-วัน) -----
+const PERIOD=['2026-12-01','2026-12-31'];
+let MON=['',''];
+const dOf=d=>{const m=String(d.time||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):''};
+function lastDay(){const t=thaiToday();let x='';DATA.concat(RDATA).forEach(d=>{const k=dOf(d);if(k<=t&&k>x)x=k});return x||t}
+function setMon(){MON=[...PERIOD];$('mFrom').value=MON[0];$('mTo').value=MON[1]}
+function resetMon(){setMon();renderNote();render()}
+const monRange=()=>MON;
+const inMon=d=>{const k=dOf(d);return k>=MON[0]&&k<=MON[1]};
+const monTxt=()=>thDate(MON[0])+' ถึง '+thDate(MON[1]);
+function renderNote(){
+  const n=$('note'),bad=errs;
+  if(bad.length){n.className='closed err';n.innerHTML='อ่านชีท '+bad.map(esc).join(' และ ')+' ไม่สำเร็จ ตัวเลขที่แสดงจึงยังไม่ครบ <button type="button" class="b-blue" onclick="load()">โหลดใหม่</button>';return}
+  // บอกช่วงข้อมูลที่มีจริง ถ้าในชีทไม่ครบทั้งช่วงที่เลือก
+  const first=a=>a.map(dOf).filter(Boolean).sort()[0],f1=first(DATA),f2=first(RDATA),miss=[];
+  if(!f1||f1>MON[0])miss.push('การออกตรวจ '+(f1?'มีตั้งแต่ '+thDate(f1):'ไม่มีข้อมูล'));
+  if(!f2||f2>MON[0])miss.push('ป้องกันแข่งรถ '+(f2?'มีตั้งแต่ '+thDate(f2):'ไม่มีข้อมูล'));
+  n.className='closed';
+  n.innerHTML='ปิดรับรายงานแล้ว - แสดงผลจากข้อมูลที่อยู่ใน Google Sheet เท่านั้น<small>ช่วงสรุป '+monTxt()+(miss.length?' · ข้อมูลในชีทไม่ครบทั้งช่วง: '+miss.join(' / '):'')+'</small>';
+}
+function renderMon(){
+  if(view!=='vMon')return;
+  const D=DATA.filter(inMon),R=RDATA.filter(inMon),units=Object.keys(UNITS);
+  // รวมผลรายบุคคล (แยกตาม สภ. + ชื่อ)
+  const P=new Map(),get=d=>{const k=d.unit+'|'+d.name;let p=P.get(k);if(!p)P.set(k,p={unit:d.unit,name:d.name,rep:0,chk:0,race:0,days:new Set(),pos:{},top:{}});p.days.add(dOf(d));const q=String(d.pos||'').trim();if(q)p.pos[q]=(p.pos[q]||0)+1;return p};
+  D.forEach(d=>{const p=get(d);p.rep++;p.chk+=chk(d);d.types.concat(d.other||[]).forEach(t=>{if(t)p.top[t]=(p.top[t]||0)+1})});
+  R.forEach(d=>{const p=get(d);p.rep++;p.race+=rchk(d);d.ritems.forEach(t=>{const k='แข่งรถ: '+t;p.top[k]=(p.top[k]||0)+1})});
+  const all=[...P.values()];all.forEach(p=>p.tot=p.chk+p.race);
+  const N=x=>x.toLocaleString('th-TH'),sum=(a,k)=>a.reduce((x,y)=>x+y[k],0),rank=(list,v)=>1+list.filter(x=>x>v).length;
+  const U=units.map(u=>{const a=all.filter(p=>p.unit===u),dd=new Set();a.forEach(p=>p.days.forEach(x=>dd.add(x)));return{u,n:a.length,rep:sum(a,'rep'),chk:sum(a,'chk'),race:sum(a,'race'),tot:sum(a,'tot'),days:dd.size}});
+  const T={n:sum(U,'n'),rep:sum(U,'rep'),chk:sum(U,'chk'),race:sum(U,'race'),tot:sum(U,'tot')},ut=U.map(x=>x.tot);
+  $('mTitle').textContent=monTxt();
+  $('mKpi').innerHTML=[['จำนวนรายงาน',T.rep],['ผลการตรวจ (ครั้ง)',T.chk],['ป้องกันแข่งรถ (ครั้ง)',T.race],['รวมผลการปฏิบัติ',T.tot],['ผู้รายงาน (คน)',T.n]].map(([l,v])=>`<div><b>${N(v)}</b>${l}</div>`).join('');
+  const S=U.slice().sort((a,b)=>b.tot-a.tot);
+  $('tM').innerHTML='<thead><tr><th>ลำดับ</th><th class="l">สภ.</th><th>ผู้รายงาน<br>(คน)</th><th>วันที่มี<br>รายงาน</th><th>จำนวน<br>รายงาน</th><th>ผลการตรวจ<br>(ครั้ง)</th><th>ป้องกันแข่งรถ<br>(ครั้ง)</th><th>รวมผล<br>การปฏิบัติ</th><th>เฉลี่ย<br>ต่อคน</th></tr></thead><tbody>'
+    +S.map(x=>`<tr><td>${rank(ut,x.tot)}</td><td class="l u">${esc(x.u)}</td><td>${N(x.n)}</td><td>${x.days}</td><td>${N(x.rep)}</td><td>${N(x.chk)}</td><td>${N(x.race)}</td><td class="t">${N(x.tot)}</td><td>${x.n?(x.tot/x.n).toFixed(1):'-'}</td></tr>`).join('')
+    +`<tr class="tot"><td></td><td class="l">รวมทุก สภ.</td><td>${N(T.n)}</td><td></td><td>${N(T.rep)}</td><td>${N(T.chk)}</td><td>${N(T.race)}</td><td>${N(T.tot)}</td><td>${T.n?(T.tot/T.n).toFixed(1):'-'}</td></tr></tbody>`;
+  if(charts.chM)charts.chM.destroy();
+  charts.chM=new Chart($('chM'),{type:'bar',data:{labels:S.map(x=>x.u),datasets:[{label:'ผลการตรวจ',data:S.map(x=>x.chk),backgroundColor:'#1f5fa8'},{label:'ป้องกันแข่งรถ',data:S.map(x=>x.race),backgroundColor:'#e67e00'}]},
+    plugins:[{id:'mVal',afterDatasetsDraw(c){const cx=c.ctx;cx.save();cx.font='bold 12px Sarabun,sans-serif';cx.fillStyle='#d00000';cx.textBaseline='middle';S.forEach((x,i)=>cx.fillText(N(x.tot),c.scales.x.getPixelForValue(x.tot)+5,c.scales.y.getPixelForTick(i)));cx.restore()}}],
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{right:48}},plugins:{legend:{position:'top'}},scales:{x:{stacked:true,beginAtZero:true,ticks:{precision:0}},y:{stacked:true,ticks:{autoSkip:false}}}}});
+  // ผู้รายงานทุกคน
+  const fu=$('mUnit').value,so=$('mSort').value,list=all.filter(p=>!fu||p.unit===fu),pt=list.map(p=>p.tot);
+  list.sort((a,b)=>(so==='unit'?units.indexOf(a.unit)-units.indexOf(b.unit):so==='days'?b.days.size-a.days.size:0)||b.tot-a.tot||a.name.localeCompare(b.name,'th'));
+  const best=o=>(Object.entries(o).sort((a,b)=>b[1]-a[1])[0]||['-'])[0];
+  $('tMP').innerHTML=!list.length?'<tr><td>ไม่มีข้อมูลในช่วงนี้</td></tr>':'<thead><tr><th>ลำดับ<br>ผลงาน</th><th class="l">ยศ ชื่อ นามสกุล</th><th class="l">สภ.</th><th>วันที่<br>รายงาน</th><th>จำนวน<br>รายงาน</th><th>ผลการ<br>ตรวจ</th><th>ป้องกัน<br>แข่งรถ</th><th>รวม</th><th class="l">รายการที่ปฏิบัติ (ครั้ง)</th></tr></thead><tbody>'
+    +list.map(p=>`<tr><td>${rank(pt,p.tot)}</td><td class="l n">${esc(p.name)}<br><small>${esc(best(p.pos))}</small></td><td class="l u">${esc(p.unit)}</td><td>${p.days.size}</td><td>${N(p.rep)}</td><td>${N(p.chk)}</td><td>${N(p.race)}</td><td class="t">${N(p.tot)}</td><td class="l det">${Object.entries(p.top).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' <b>'+v+'</b>').join(' · ')||'-'}</td></tr>`).join('')
+    +`<tr class="tot"><td></td><td class="l">รวม ${N(list.length)} คน</td><td></td><td></td><td>${N(sum(list,'rep'))}</td><td>${N(sum(list,'chk'))}</td><td>${N(sum(list,'race'))}</td><td>${N(sum(list,'tot'))}</td><td></td></tr></tbody>`;
+}
+$('mUnit').innerHTML=opt('ทุก สภ.','')+Object.keys(UNITS).map(u=>opt(u)).join('');
+$('mUnit').onchange=renderMon;$('mSort').onchange=renderMon;
+$('mFrom').onchange=$('mTo').onchange=()=>{const a=$('mFrom').value,b=$('mTo').value;if(!a||!b)return;MON=a<=b?[a,b]:[b,a];$('mFrom').value=MON[0];$('mTo').value=MON[1];renderNote();render()};
 
 // ----- แสดงผล -----
 const mine=()=>DATA.filter(d=>d.unit===cur);
@@ -660,25 +688,22 @@ const thaiToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',yea
 let _day=thaiToday();
 setInterval(()=>{const t=thaiToday();if(t!==_day){_day=t;try{render()}catch(_){}}},30000); // ข้ามเที่ยงคืน ให้ตัวเลขรายวันเริ่มนับใหม่
 function render(){
-  const m=mine(),today=thaiToday(),td=m.filter(d=>(d.time||'').slice(0,10)===today);
-  // รายงานวันนี้ และ ผู้รายงาน นับเฉพาะข้อมูลของวันที่ปัจจุบัน (ตามเวลาประเทศไทย)
-  $('k1').textContent=m.length;$('k2').textContent=td.length;$('k2s').textContent='('+sumChk(td)+' รายการตรวจ)';$('k3').textContent=new Set(td.map(d=>d.name)).size;
-  $('stU').textContent=cur;$('edU').textContent=cur;
+  const m=mine(),tdm=m.filter(inMon);
+  $('k1').textContent=tdm.length;$('k2').textContent=sumChk(tdm);$('k3').textContent=new Set(tdm.map(d=>d.name)).size;
+  
   lay.clearLayers();
-  const mm=m.filter(d=>{const t=tms(d.time);return !t||Date.now()-t<=3*864e5}); // แผนที่แสดงเฉพาะหมุดที่ปักไม่เกิน 3 วัน (ข้อมูลในชีทยังอยู่)
-  const top10=new Set(mm.filter(d=>+d.lat&&+d.lng).map((d,k)=>[d,k]).sort((a,b)=>tms(b[0].time)-tms(a[0].time)||b[1]-a[1]).slice(0,10).map(x=>x[0]));
+  const mm=tdm; // แผนที่แสดงรายงานในรอบ 1 เดือน
+  const ord=mm.filter(d=>+d.lat&&+d.lng).map((d,k)=>[d,k]).sort((a,b)=>tms(b[0].time)-tms(a[0].time)||b[1]-a[1]).map(x=>x[0]),top10=new Set(ord.slice(0,10)),pins=new Set(ord.slice(0,300));
   let latest=null;const sp=spreadV43(mm);
   mm.forEach(d=>{if(!+d.lat||!+d.lng)return;const [la,ln]=sp.get(d)||[+d.lat,+d.lng];
     const pb=top10.has(d)&&pinFresh(d.time);
     if(pb&&(!latest||tms(d.time)>=tms(latest.time)))latest={id:d.id,time:d.time,lat:la,lng:ln};
-    const ph=PH(d).map(p=>`<a href="${esc(p)}" target="_blank"><img src="${esc(p)}"></a>`).join('');
-    L.marker([la,ln],{icon:L.divIcon({className:'',html:'<span class="pin'+(pb?' pinblink" data-t="'+esc(d.time):'')+'" style="--pc:'+pcol(d)+'"></span>',iconSize:[20,20],iconAnchor:[10,20]})}).addTo(lay)
-     .bindPopup(`<div class="pop"><b>${esc(lbl(d))}</b> ${esc(d.tdetail)}<br>${esc(d.name)} (${esc(d.pos)})<br>${esc(d.place)}<br>${d.geo?'สถานที่ถ่ายภาพ: '+esc(d.geo)+'<br>':''}${esc(d.time)}<br>ผลตรวจ: ${esc(d.result)||'-'}<br>จับกุม: ${esc(d.arrest)||'-'}<br>${ph}</div>`)});
+    const pop=()=>{const ph=PH(d).map(p=>`<a href="${esc(p)}" target="_blank"><img src="${esc(p)}"></a>`).join('');
+    return `<div class="pop"><b>${esc(lbl(d))}</b> ${esc(d.tdetail)}<br>${esc(d.name)} (${esc(d.pos)})<br>${esc(d.place)}<br>${d.geo?'สถานที่ถ่ายภาพ: '+esc(d.geo)+'<br>':''}${esc(d.time)}<br>ผลตรวจ: ${esc(d.result)||'-'}<br>จับกุม: ${esc(d.arrest)||'-'}<br>${ph}</div>`};
+    (pins.has(d)?L.marker([la,ln],{icon:L.divIcon({className:'',html:'<span class="pin'+(pb?' pinblink" data-t="'+esc(d.time):'')+'" style="--pc:'+pcol(d)+'"></span>',iconSize:[20,20],iconAnchor:[10,20]})}):L.circleMarker([la,ln],{renderer:dots,radius:6,weight:1.5,color:'#fff',fillColor:pcol(d),fillOpacity:.95})).addTo(lay).bindPopup(pop)});
   latestFocus=latest?{id:latest.id,la:+latest.lat,ln:+latest.lng}:null;
   if(latestFocus&&view==='vHome'&&focusId!==latestFocus.id)doFocus();
-  // กราฟสถิติผู้รายงาน: เฉพาะผู้รายงานของวันที่ปัจจุบัน (เวลาไทย)
-  const tdm=m.filter(d=>(d.time||'').slice(0,10)===thaiToday());
-  {const [y,mo,da]=thaiToday().split('-');$('stU').textContent=cur+' - เฉพาะวันนี้ '+(+da)+' '+TH_MON[+mo-1]+' '+(+y+543)+(tdm.length?' · '+tdm.length+' รายงาน = '+sumChk(tdm)+' รายการตรวจ ()':' (ยังไม่มีรายงานวันนี้)')}
+  $('stU').textContent=cur+' ('+monTxt()+') · '+(tdm.length?tdm.length+' รายงาน = '+sumChk(tdm)+' ครั้ง':'ไม่มีข้อมูลในช่วงนี้');
   chart('chU',tdm,'name');$('tU2').innerHTML=subTable(tdm);
   const units=Object.keys(UNITS);
   const SD=sumRows();renderSumTitle(SD);
@@ -688,9 +713,7 @@ function render(){
   $('tS').innerHTML='<tr><th class="c-lbl">การตรวจ</th>'+units.map(u=>`<th class="c-unit"><span class="vtx">${u}</span></th>`).join('')+'<th class="c-red">รวมทุก<br>สภ.</th></tr>'
    +cols.map(c=>`<tr><td class="c-lbl gc-${c[1]}">${c[0]}</td>`+units.map(u=>`<td${gcl(c[1])}>${SD.filter(d=>d.unit===u&&c[2](d)).length}</td>`).join('')+`<td class="c-red"><b>${SD.filter(c[2]).length}</b></td></tr>`).join('')
    +'<tr class="tot"><td class="c-lbl">รวม</td>'+units.map(u=>`<td>${sumChk(SD.filter(d=>d.unit===u))}</td>`).join('')+`<td>${sumChk(SD)}</td></tr>`;
-  renderPos();renderRace();
-  const em=m.map((d,k)=>[d,k]).concat(RDATA.filter(d=>d.unit===cur).map((d,k)=>[d,k])).sort((a,b)=>tms(b[0].time)-tms(a[0].time)||b[1]-a[1]).map(x=>x[0]);
-  $('tE').innerHTML='<tr><th>วันเวลา</th><th>การตรวจ</th><th>ผู้รายงาน</th><th>สถานที่</th><th class="noprint"></th></tr>'+em.map(d=>{const md=d.race?"'race'":"'chk'";return `<tr><td>${esc(d.time)}</td><td>${d.race?'<span class="rtag">แข่งรถ</span> '+esc(d.ritems.join(' · ')):esc(lbl(d))} ${esc(d.tdetail)}</td><td>${esc(d.name)}<br>${esc(d.pos)}</td><td>${esc(d.place)}</td><td class="noprint"><button class="b-blue" onclick="openForm('${esc(d.id)}',${md})">แก้ไข</button> <button onclick="del('${esc(d.id)}',${md})">ลบ</button></td></tr>`}).join('');
+  renderPos();renderRace();renderMon();
 }
 function subTable(rows){
   const names=[...new Set(rows.filter(r=>r.other).map(r=>r.name))];
@@ -771,264 +794,7 @@ function chart(id,rows,key,labels){
     return `<div data-k="${k}" class="${cls}" data-t="${last}" title="${rk?'ตรวจมากเป็นอันดับ '+rk+' (รวมทุก สภ.) - ':''}กดเพื่อซ่อน/แสดง"><i class="${fresh10(lastT[d.label])?'swb':''}" data-t="${lastT[d.label]||0}" style="background:${d.backgroundColor}"></i><span>${esc(d.label)}</span>${rk?'<b class="rkb">'+rk+'</b>':''}</div>`}).join('');
   lg.onclick=e=>{const el=e.target.closest('[data-k]');if(!el)return;const k=+el.dataset.k;ch.setDatasetVisibility(k,!ch.isDatasetVisible(k));el.classList.toggle('off',!ch.isDatasetVisible(k));ch.update()};
 }
-async function del(id,mode){
-  const isR=mode==='race';
-  if(isR&&!RAPI_OK)return alert('ยังไม่ได้ตั้งค่า URL ของ Apps Script มาตรการป้องกันแข่งรถ');
-  if(!confirm('ยืนยันลบรายการนี้?'))return;
-  busy('กำลังลบเอกสาร กรุณารอ...');
-  try{
-    const r=await post({act:'del',id,pw:pw()},isR?RAPI:API);
-    if(!r.ok){sessionStorage.removeItem('pw');unbusy();alert(r.msg);return}
-    busy('กำลังอัปเดตข้อมูล...');await load();
-    $('busyTxt').textContent='ลบเอกสารเสร็จสมบูรณ์';$('busySub').style.display='none';$('busy').classList.add('ok');
-    await new Promise(r=>setTimeout(r,1000));
-  }catch(x){unbusy();alert('ลบไม่สำเร็จ ตรวจสอบสัญญาณอินเทอร์เน็ต')}
-  finally{unbusy()}
-}
 
-// ----- ฟอร์ม -----
-$('fPos').onchange=()=>{$('fPosX').style.display=$('fPos').value.includes('...')?'block':'none'};
-$('fUnit').addEventListener('change',()=>{if($('fName').value.trim())affOK()});
-$('fName').addEventListener('change',affOK);
-// จำเบอร์โทรที่เคยบันทึก: แนะนำเบอร์ของชื่อผู้รายงานคนนั้นก่อน ถ้าไม่มีให้แสดงเบอร์ของหน่วยที่เลือก
-// จำ ชื่อ-นามสกุล และเบอร์โทร ของผู้รายงาน (เก็บในเครื่องนี้ + ดึงจากรายงานเดิมของหน่วย) แล้วกดเลือกได้
-const SINGLE_POS=POS.slice(0,7); // ผกก.สภ. ถึง สว.สส. มีตำแหน่งละ 1 คน
-function posNow(){return $('fPos').value.includes('...')&&$('fPosX').value.trim()?$('fPosX').value.trim():$('fPos').value}
-const posOK=(sel,stored)=>{stored=(stored||'').trim();if(!sel)return true;if(sel.includes('...')){const b=sel.split('...')[0].trim();return stored===sel||stored.startsWith(b)}return stored===sel};
-function people(){
-  let loc=[];try{loc=JSON.parse(localStorage.people||'[]')}catch(_){}
-  const u=$('fUnit').value,ps=$('fPos').value,pn=posNow(),cand=[];
-  loc.filter(p=>p.un===u&&p.pos&&(ps.includes('...')&&pn!==ps?p.pos===pn||false:posOK(ps,p.pos))).forEach(p=>cand.push({n:p.n,t:p.t,ts:p.ts||0}));
-  DATA.filter(d=>d.unit===u&&(ps.includes('...')&&pn!==ps?(d.pos||'').trim()===pn:posOK(ps,d.pos))).forEach(d=>cand.push({n:d.name,t:d.tel,ts:tms(d.time)||0}));
-  cand.sort((a,b)=>b.ts-a.ts);
-  const seen=[],out=[];
-  cand.forEach(c=>{const n=(c.n||'').trim();if(!n||!validName(n)||seen.some(x=>sameName(x,n)))return;seen.push(n);out.push({n,t:fixTel(c.t||'')})});
-  if(!ps)return []; // ต้องเลือกตำแหน่งก่อน จึงแสดงชื่อเก่า
-  return SINGLE_POS.includes(ps)?out.slice(0,1):out.slice(0,30);
-}
-function rememberPerson(r){
-  let a=[];try{a=JSON.parse(localStorage.people||'[]')}catch(_){}
-  a=[{n:r.name.trim(),t:(r.tel||'').trim(),un:r.unit,pos:(r.pos||'').trim(),ts:Date.now()},...a.filter(p=>!(p.un===r.unit&&p.pos===(r.pos||'').trim()&&sameName(p.n,r.name)))].slice(0,60);
-  try{localStorage.people=JSON.stringify(a)}catch(_){}
-}
-function pickPerson(n,t){
-  $('fName').value=n;if(t)$('fTel').value=t;$('fRec').value=n;fillTelList();fillPeople();
-  try{$('fName').dispatchEvent(new Event('change'))}catch(_){}
-  if(typeof saveDraft==='function')saveDraft();
-}
-function fillPeople(){
-  const ps=people();
-  $('nameList').innerHTML=ps.map(p=>`<option value="${esc(p.n)}">${esc(p.t)}</option>`).join('');
-  $('pplChips').innerHTML=ps.length?'<span>ผู้รายงานที่เคยบันทึกในตำแหน่งนี้ (กดเลือก):</span>'+ps.slice(0,8).map((p,i)=>`<button type="button" data-i="${i}">${esc(p.n)}${p.t?' · '+esc(p.t):''}</button>`).join(''):'';
-  $('pplChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=ps[+b.dataset.i];pickPerson(p.n,p.t)});
-}
-function fillTelList(){
-  const k=nmKey($('fName').value),u=$('fUnit').value,m=new Map();
-  const byName=k?DATA.filter(d=>sameName(d.name,$('fName').value)):[];
-  (byName.length?byName:DATA.filter(d=>d.unit===u)).forEach(d=>{const t=fixTel(d.tel);if(t)m.set(t,d.name)});
-  $('telList').innerHTML=[...m].reverse().slice(0,30).map(([t,n])=>`<option value="${esc(t)}">${esc(n)}</option>`).join('');
-}
-$('fName').addEventListener('input',fillTelList);
-$('fName').addEventListener('change',()=>{const p=people().find(x=>x.n===$('fName').value.trim());if(p&&p.t&&!$('fTel').value)$('fTel').value=p.t});
-$('fUnit').addEventListener('change',()=>{fillPeople();if($('fGeo').value)areaWarn()});
-// เลือกตำแหน่งแล้วแสดงชื่อเก่าของตำแหน่งนั้น; ตำแหน่งที่มีคนเดียว (ผกก.สภ.-สว.สส.) ใส่ชื่อ-เบอร์ให้อัตโนมัติถ้ายังว่าง
-function onPosChange(){
-  fillPeople();
-  const ps=$('fPos').value,l=people();
-  if(SINGLE_POS.includes(ps)&&l.length&&!$('fName').value.trim()){pickPerson(l[0].n,l[0].t)}
-}
-$('fPos').addEventListener('change',onPosChange);$('fPosX').addEventListener('input',fillPeople);
-$('fUnit').addEventListener('change',fillTelList);
-// ชื่อผู้บันทึกข้อมูล: นำชื่อจากช่อง ยศ ชื่อ นามสกุล มาใส่ให้อัตโนมัติ (แก้ไขเองได้)
-$('fName').addEventListener('input',()=>{$('fRec').value=$('fName').value});
-
-function applyType(sub){
-  if(sub!=null)$('fSub').value=sub||'';
-  // เลือกอย่างใดอย่างหนึ่งเท่านั้น: เลือก 22 รายการแล้วงดการตรวจอื่นๆ และเลือกการตรวจอื่นๆ แล้วงด 22 รายการ
-  if($('fType').value)$('fSub').value='';
-  $('fSub').disabled=!!$('fType').value;
-  const sel=$('fType').value?$('fType').value.split('|'):[];
-  // เลือกได้เพียง 1 รายการ
-  $('fTypeBox').querySelectorAll('input').forEach(c=>{c.checked=sel.includes(c.value);c.disabled=!!$('fSub').value});
-  if(typeof renderTh==='function'&&typeof photos!=='undefined')$('camBtn').textContent='บันทึกภาพ (เปิดกล้อง) '+photos.length+'/'+maxPhotos();
-  $('tCnt').textContent=sel.length?'(เลือกแล้ว 1 รายการ)':'(เลือกได้เพียง 1 รายการ)';
-  const ts=sel.map(n=>TYPES.find(t=>t[0]===n)).filter(Boolean),o=OTHERS.find(x=>x[0]===$('fSub').value);
-  $('lDet').firstChild.textContent=o?o[1]:(ts.length===1?ts[0][1]:(ts.length>1?(ts.some(t=>t[3])?'รายละเอียด (ระบุ)':'รายละเอียด (ถ้ามี)'):'ระบุ'));
-  $('fDet').required=formMode!=='race'&&!!((o&&o[3]!==false)||ts.some(t=>t[3]));
-  // ตรวจยึดรถต้องสงสัย: ต้องเลือกประเภทรถ (นำไปนับในสถิติป้องกันแข่งรถ)
-  const veh=formMode!=='race'&&sel.includes(SEIZE);$('lVeh').style.display=veh?'':'none';$('fVeh').required=veh;
-}
-$('fSub').onchange=()=>applyType();
-function phrases(key){
-  let loc=[];try{loc=JSON.parse(localStorage['ph_'+key]||'[]')}catch(_){}
-  const seen=new Set(),out=[];
-  [...loc,...DATA.slice().reverse().map(d=>d[key])].forEach(t=>{t=(t||'').trim();if(t&&!seen.has(t)){seen.add(t);out.push(t)}});
-  return out.slice(0,30);
-}
-function fillPhrases(){
-  [['result','fResSel','fRes'],['arrest','fArrSel','fArr']].forEach(([k,sel,ta])=>{
-    $(sel).innerHTML=opt('- เลือกข้อความที่เคยบันทึก -','')+phrases(k).map(t=>opt(t.length>60?t.slice(0,60)+'...':t,t)).join('');
-    $(sel).onchange=()=>{if($(sel).value){$(ta).value=$(sel).value;saveDraft()}};
-  });
-}
-function rememberPhrases(r){
-  [['result',r.result],['arrest',r.arrest]].forEach(([k,v])=>{
-    v=(v||'').trim();if(!v)return;
-    let a=[];try{a=JSON.parse(localStorage['ph_'+k]||'[]')}catch(_){}
-    a=[v,...a.filter(x=>x!==v)].slice(0,30);
-    try{localStorage['ph_'+k]=JSON.stringify(a)}catch(_){}
-  });
-}
-let formMode='chk';
-function setMode(m){
-  formMode=m==='race'?'race':'chk';const r=formMode==='race';
-  $('modal').classList.toggle('race',r);
-  ['tBoxL','lSub','lDet','lRes','lArr'].forEach(i=>$(i).style.display=r?'none':'');
-  $('rBoxL').style.display=r?'':'none';
-  if(r){$('fDet').required=false;rSync()}else applyType();
-}
-function rSync(){
-  const sel=$('fRace').value?$('fRace').value.split('|'):[];
-  $('rBox').querySelectorAll('input').forEach(c=>c.checked=sel.includes(c.value));
-  const law=sel.includes('ดำเนินคดี');$('lRDet').style.display=law?'':'none';$('fRDet').required=law&&formMode==='race';
-  $('rCnt').textContent=sel.length?'(เลือกแล้ว 1 รายการ)':'(เลือกได้เพียง 1 รายการ)';
-}
-$('rBox').innerHTML=RG.map(([g,c,subs])=>`<div class="rg" style="--gc:${c}">${subs.length?`<div class="rgh">${esc(g)}</div>`:''}<div class="rgi">`+
-  (subs.length?subs.map(sb=>`<label><input type="checkbox" value="${esc(g+' › '+sb)}"><span>${esc(sb)}</span></label>`).join(''):`<label><input type="checkbox" value="${esc(g)}"><span style="color:${c};font-weight:700">${esc(g)}${g==='ดำเนินคดี'?' ...ระบุ':''}</span></label>`)+'</div></div>').join('');
-$('rBox').addEventListener('change',e=>{const t=e.target;if(t&&t.checked)$('rBox').querySelectorAll('input').forEach(c=>{if(c!==t)c.checked=false}); // เลือกได้เพียง 1 รายการ
-  $('fRace').value=[...$('rBox').querySelectorAll('input:checked')].map(c=>c.value).join('|');rSync();saveDraft()});
-function openForm(id,mode){
-  editId=id||null;photos=[];gpos=null;geoP=null;$('f').reset();$('areaMsg').textContent='';applyType();renderTh();setMode(mode);
-  $('fUnit').value=cur;$('mt').textContent=id?'แก้ไขข้อมูลรายงาน':(formMode==='race'?'บันทึกรายงานป้องกันแข่งรถ':'บันทึกรายงานการออกตรวจ');
-  $('camBtn').style.display=id?'none':'inline-block';
-  if(id){const d=(formMode==='race'?RDATA:DATA).find(x=>x.id===id);if(!d){alert('ไม่พบรายการนี้ อาจถูกลบไปแล้ว');return}
-    $('fUnit').value=d.unit;
-    const base=POS.find(p=>p.includes('...')&&d.pos.startsWith(p.split('...')[0]));
-    $('fPos').value=POS.includes(d.pos)?d.pos:(base||'');$('fPosX').style.display=base&&!POS.includes(d.pos)?'block':'none';if(base&&!POS.includes(d.pos))$('fPosX').value=d.pos;
-    if(formMode==='race'){$('fName').value=d.name;$('fTel').value=d.tel;$('fRec').value=d.rec;$('fRace').value=d.ritems.join('|');$('fRDet').value=d.detail||'';$('fPlace').value=d.place;rSync();$('mt').textContent='แก้ไขข้อมูลรายงานป้องกันแข่งรถ'}
-    else{$('fName').value=d.name;$('fTel').value=d.tel;$('fRec').value=d.rec;$('fType').value=(d.types0||d.types).join('|');applyType(d.other);{const vm=String(d.tdetail||'').match(/^\[(รถ จยย\.|รถยนต์)\]\s*/);$('fVeh').value=vm?vm[1]:(vehOf(d)||'');$('fDet').value=vm?d.tdetail.slice(vm[0].length):d.tdetail}$('fPlace').value=d.place;$('fRes').value=d.result;$('fArr').value=d.arrest}
-    gpos=[+d.lat,+d.lng];$('fCoord').value=d.lat+', '+d.lng;$('fGeo').value=d.geo||''}
-  else $('fRec').value=localStorage.rec||'';
-  fillTelList();fillPeople();fillPhrases();$('modal').classList.add('on');
-}
-const FL=['fCoord','fGeo','fSub','fUnit','fPos','fPosX','fName','fTel','fRec','fType','fDet','fPlace','fRes','fArr','fRace','fRDet','fVeh'];
-function saveDraft(){
-  if(editId||!$('modal').classList.contains('on'))return;
-  const v={};FL.forEach(i=>v[i]=$(i).value);
-  try{localStorage.draft=JSON.stringify({v,photos,gpos,mode:formMode})}catch(_){try{localStorage.draft=JSON.stringify({v,photos:[],gpos,mode:formMode})}catch(__){}}
-}
-function restoreDraft(){
-  let d;try{d=JSON.parse(localStorage.draft||'null')}catch(_){}
-  if(!d)return;
-  openForm(null,d.mode);FL.forEach(i=>{if(d.v[i]!=null)$(i).value=d.v[i]});if(formMode==='race')rSync();
-  $('fPosX').style.display=$('fPos').value.includes('...')?'block':'none';
-  applyType(d.v.fSub);fillPeople();
-  photos=d.photos||[];gpos=d.gpos||null;
-  renderTh();
-  $('gps').textContent=gpos?`พิกัดดาวเทียม ${(+gpos[0]).toFixed(6)}, ${(+gpos[1]).toFixed(6)}`:'พิกัดจะบันทึกอัตโนมัติเมื่อถ่ายภาพ';
-}
-$('f').addEventListener('input',saveDraft);$('f').addEventListener('change',saveDraft);
-function closeForm(){closeCam();$('modal').classList.remove('on');localStorage.removeItem('draft')}
-const dbg=m=>{const e=$('dbg');if(e)e.textContent=m};
-window.addEventListener('error',e=>dbg('ข้อผิดพลาด: '+e.message));
-const raw=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
-const tmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('หมดเวลา')),ms))]);
-
-let stream=null,facing='environment';
-async function startStream(){
-  if(stream)stream.getTracks().forEach(t=>t.stop());
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}},audio:false});
-  $('vid').srcObject=stream;await $('vid').play().catch(()=>{});
-  $('vid').style.transform=facing==='user'?'scaleX(-1)':'none';
-  $('camMsg').textContent=facing==='user'?'กล้องหน้า':'กล้องหลัง';
-}
-async function flipCam(){
-  const old=facing;facing=facing==='user'?'environment':'user';
-  try{await startStream()}
-  catch(e){facing=old;try{await startStream()}catch(_){}$('camMsg').textContent='สลับกล้องไม่ได้ (เครื่องอาจมีกล้องเดียวหรือไม่อนุญาต)'}
-}
-// จำนวนภาพสูงสุดตามจำนวนการตรวจที่เลือก: 1-2 รายการ = 4 ภาพ, 3 = 6, 4 = 8, 5 ขึ้นไป = 10 ภาพ
-const nSel=()=>$('fType').value?$('fType').value.split('|').filter(Boolean).length:0;
-const CCTV='ตรวจสอบกล้อง cctv';
-const maxPhotos=()=>4; // บันทึกภาพได้ไม่เกิน 4 ภาพ
-const PH=d=>[1,2,3,4,5,6,7,8,9,10].map(i=>d['p'+i]).filter(Boolean);
-function renderTh(){
-  $('th').innerHTML=photos.map((p,i)=>`<img src="${p}" title="แตะเพื่อลบภาพนี้" onclick="delPhoto(${i})">`).join('');
-  $('camBtn').textContent='บันทึกภาพ (เปิดกล้อง) '+photos.length+'/'+maxPhotos();
-}
-function delPhoto(i){if(!confirm('ลบภาพที่ '+(i+1)+' ?'))return;photos.splice(i,1);renderTh();saveDraft()}
-async function openCam(){
-  if(photos.length>=maxPhotos())return alert('เลือกการตรวจ '+nSel()+' รายการ บันทึกภาพได้ไม่เกิน '+maxPhotos()+' ภาพ');
-  getPos();
-  try{
-    await startStream();
-    $('camLay').classList.add('on');$('camCnt').textContent=photos.length+'/'+maxPhotos();
-  }catch(err){
-    dbg('เปิดกล้องไม่ได้ ('+(err.name||err.message)+') กรุณาอนุญาตการใช้กล้องของเว็บนี้ในเบราว์เซอร์ แล้วลองใหม่');
-  }
-}
-function closeCam(){facing='environment';if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('camLay').classList.remove('on')}
-function shoot(){
-  const v=$('vid');if(!v.videoWidth)return $('camMsg').textContent='กล้องยังไม่พร้อม รอสักครู่';
-  const sc=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');
-  c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);
-  c.getContext('2d').drawImage(v,0,0,c.width,c.height);
-  let q=.85,d;do{d=c.toDataURL('image/jpeg',q);q-=.1}while(d.length*.75>2.8e6&&q>.3);
-  photos.push(d);
-  renderTh();
-  dbg('เพิ่มภาพแล้ว '+photos.length+'/'+maxPhotos()+' ('+Math.round(d.length*.75/1024)+' KB)');
-  saveDraft();$('camCnt').textContent=photos.length+'/'+maxPhotos();
-  if(photos.length>=maxPhotos())closeCam();else $('camMsg').textContent='บันทึกภาพที่ '+photos.length+' แล้ว ถ่ายต่อหรือกดปิดกล้อง';
-}
-// ----- กันรายงานซ้ำซ้อน: ผู้รายงานคนเดียวกัน ในวันเดียวกัน ที่สถานที่ชื่อเดียวกัน = ห้าม / อยู่ห่างจากจุดเดิมไม่เกิน 20 เมตร = ต้องรอ 5 นาทีหลังรายงานครั้งก่อน -----
-const DUP_M=20,DUP_WAIT=2*60*1000;
-const normPlace=x=>String(x||'').replace(/\s+/g,'').toLowerCase();
-function dupOf(){
-  const name=$('fName').value,pl=normPlace($('fPlace').value),today=thaiToday();
-  const list=(formMode==='race'?RDATA:DATA).filter(d=>(d.time||'').slice(0,10)===today&&sameName(d.name,name));
-  for(const d of list){
-    if(pl&&normPlace(d.place)===pl)return{...d,why:'สถานที่ชื่อเดียวกัน'};
-    if(gpos&&+d.lat&&+d.lng){const m=distM(gpos[0],gpos[1],+d.lat,+d.lng),left=DUP_WAIT-(Date.now()-tms(d.time));
-      if(m<=DUP_M&&left>0)return{...d,why:'ห่างจากจุดเดิม '+Math.round(m)+' เมตร',wait:Math.ceil(left/60000)}}
-  }
-  return null;
-}
-// อำเภอที่ตั้งของแต่ละ สภ. (ใช้ตรวจว่าผู้รายงานอยู่ในพื้นที่รับผิดชอบหรือไม่ จากชื่อสถานที่ของพิกัดตอนถ่ายภาพ)
-const UNIT_AMP={
- 'สภ.เมืองปราจีนบุรี':['เมืองปราจีนบุรี'],'สภ.กบินทร์บุรี':['กบินทร์บุรี'],'สภ.ศรีมหาโพธิ':['ศรีมหาโพธิ'],
- 'สภ.ประจันตคาม':['ประจันตคาม'],'สภ.ศรีมโหสถ':['ศรีมโหสถ'],'สภ.บ้านสร้าง':['บ้านสร้าง'],'สภ.นาดี':['นาดี'],
- 'สภ.ระเบาะไผ่':['ศรีมหาโพธิ'],'สภ.สระบัว':['กบินทร์บุรี'],'สภ.วังตะเคียน':['กบินทร์บุรี'],'สภ.วังขอนแดง':['นาดี']};
-function areaOK(){
-  if(editId)return true;
-  const g=($('fGeo').value||'').trim(),amps=UNIT_AMP[$('fUnit').value];
-  if(!g||!amps||/^(ไม่|กำลัง)/.test(g))return true; // อ่านชื่อสถานที่ไม่ได้ = ไม่บล็อก
-  return amps.some(a=>g.includes(a));
-}
-function areaWarn(){const ok=areaOK();$('areaMsg').textContent=ok?'':'⚠ ท่านอยู่นอกพื้นที่รับผิดชอบ ('+$('fUnit').value+' : อ.'+(UNIT_AMP[$('fUnit').value]||[]).join(' / อ.')+')';return ok}
-let geoP=null;
-async function geocode(la,ln){
-  $('fGeo').value='กำลังค้นหาชื่อสถานที่...';
-  try{
-    const r=await tmo(fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=th&lat='+la+'&lon='+ln),8000);
-    const j=await r.json();$('fGeo').value=j.display_name||'ไม่พบชื่อสถานที่ (พิกัด '+la.toFixed(6)+', '+ln.toFixed(6)+')';
-  }catch(_){$('fGeo').value='ไม่สามารถระบุชื่อสถานที่ได้ (พิกัด '+la.toFixed(6)+', '+ln.toFixed(6)+')'}
-  saveDraft();areaWarn();
-}
-function getPos(){
-  if(gpos&&!editId)return Promise.resolve(gpos);
-  const ask=hi=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:hi,timeout:hi?15000:20000,maximumAge:60000}):no());
-  $('gps').textContent='กำลังอ่านพิกัดดาวเทียม...';
-  return ask(true).catch(()=>ask(false)).then(p=>{gpos=[p.coords.latitude,p.coords.longitude];$('fCoord').value=gpos[0].toFixed(6)+', '+gpos[1].toFixed(6);geoP=geocode(gpos[0],gpos[1]);$('gps').textContent=`พิกัดดาวเทียม ${gpos[0].toFixed(6)}, ${gpos[1].toFixed(6)} เวลา ${new Date().toLocaleString('th-TH')}`;return gpos}).catch(()=>{$('gps').textContent='อ่านพิกัดไม่ได้ กรุณาเปิด GPS และอนุญาตตำแหน่งให้เบราว์เซอร์';return null})
-}
-async function shrink(file){
-  let src,w,h;
-  try{src=await createImageBitmap(file,{imageOrientation:'from-image'});w=src.width;h=src.height}
-  catch(_){
-    src=await new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=r.result};r.readAsDataURL(file)});
-    w=src.naturalWidth;h=src.naturalHeight}
-  let sc=Math.min(1,1280/Math.max(w,h)),q=.85,d;const c=document.createElement('canvas');
-  for(;;){c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(src,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);if(d.length*.75<2.8e6||q<.3)break;q-=.1;sc*=.85}
-  return d}
 // ----- เทียบชื่อผู้รายงาน: อักขระตรงกัน >= 75% ถือเป็นคนเดียวกัน (ไม่นับยศ ช่องว่าง และจุด) -----
 const SAME_NAME=0.75;
 const nmKey=x=>String(x||'').replace(/\s+/g,' ').trim();
@@ -1049,8 +815,6 @@ function lev(a,b){
 }
 function nameSim(a,b){const x=cmpName(a),y=cmpName(b);if(!x||!y)return 0;if(x===y)return 1;return 1-lev(x,y)/Math.max(x.length,y.length)}
 const sameName=(a,b)=>nameSim(a,b)>=SAME_NAME;
-// ต้องมีชื่อและนามสกุล (หลังตัดยศแล้วอย่างน้อย 2 คำ)
-const validName=x=>{const t=stripRank(x).split(/\s+/).filter(Boolean);return t.length>=2&&t.every(w=>w.replace(/\./g,'').length>=2)};
 // รวมชื่อที่คล้ายกัน (>=75%) ใน สภ.เดียวกันให้เป็นชื่อเดียว โดยใช้รูปแบบที่ถูกบันทึกบ่อยที่สุด
 function clusterNames(){
   const byUnit={};DATA.forEach(d=>{(byUnit[d.unit]=byUnit[d.unit]||[]).push(d)});
@@ -1062,22 +826,9 @@ function clusterNames(){
     list.forEach(d=>{const k=nmKey(d.name);if(map[k])d.name=map[k]});
   });
 }
-// ถ้าชื่อที่กรอกคล้ายชื่อเดิมใน สภ.นั้น ให้ใช้ชื่อเดิม (ไม่ให้เป็นผู้รายงานซ้ำ 2 คน)
 function canonName(unit,name){
   const c={};DATA.filter(d=>d.unit===unit&&sameName(d.name,name)).forEach(d=>{c[d.name]=(c[d.name]||0)+1});
   const k=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];return k||nmKey(name);
-}
-// ----- จำสังกัดผู้รายงาน: รายงานในหน่วยใดเกิน 10 ครั้ง ถือว่าสังกัดหน่วยนั้น -----
-function homeUnits(name){
-  if(!nmKey(name))return[];
-  const c={};DATA.forEach(d=>{if(sameName(d.name,name))c[d.unit]=(c[d.unit]||0)+1});
-  return Object.keys(c).filter(u=>c[u]>10);
-}
-function affOK(){
-  const hs=homeUnits($('fName').value);
-  if(!hs.length||hs.includes($('fUnit').value))return true;
-  alert('เลือก สภ.ไม่ตรง\n('+nmKey($('fName').value)+' สังกัด '+hs.join(', ')+')');
-  return false;
 }
 // ----- จุดตรวจ ว.43: ทุกคนรายงานได้ปกติ แต่หมุดที่อยู่บริเวณเดียวกัน (รัศมี 50 เมตร) จะแสดงบนแผนที่ให้ห่างกันเล็กน้อยไม่ซ้อนกัน -----
 const V43='จุดตรวจ ว.43',V43_M=50;
@@ -1094,23 +845,6 @@ function spreadV43(list){
     c.m.forEach((d,k)=>{const a=-Math.PI/2+2*Math.PI*k/n;pos.set(d,[la0+r*Math.cos(a)/111320,ln0+r*Math.sin(a)/(111320*Math.cos(la0*Math.PI/180))])});
   });
   return pos;
-}
-async function save(e){
-  e.preventDefault();
-  if(!validName($('fName').value))return alert('กรุณาใส่ ยศ ชื่อ และนามสกุลของผู้รายงานให้ครบ');
-  if(!affOK())return;
-  if(!$('fRec').value.trim())return alert('กรุณาใส่ชื่อผู้บันทึกข้อมูล');
-  if(formMode==='race'){
-    if(!$('fRace').value)return alert('กรุณาเลือกหัวข้อมาตรการป้องกันแข่งรถ 1 รายการ');
-    if($('fRace').value.split('|').length>1)return alert('เลือกหัวข้อมาตรการป้องกันแข่งรถได้เพียง 1 รายการ');
-    if($('fRace').value.split('|').includes('ดำเนินคดี')&&!$('fRDet').value.trim())return alert('กรุณาระบุรายละเอียดการดำเนินคดี');
-    if(!RAPI_OK)return alert('ยังไม่ได้ตั้งค่า URL ของ Apps Script มาตรการป้องกันแข่งรถ (ค่า RAPI ในไฟล์ index.html)');
-  }else if(!$('fType').value&&!$('fSub').value)return alert('กรุณาเลือกการตรวจ 22 รายการ หรือการตรวจอื่นๆ อย่างน้อย 1 รายการ');
-  if(!editId&&!photos.length)return alert('กรุณากดบันทึกภาพอย่างน้อย 1 ภาพ');
-  {const sel=$('fType').value?$('fType').value.split('|').filter(Boolean):[];if(sel.length>1)return alert('เลือกการตรวจ 22 รายการได้เพียง 1 รายการ')}
-  if(!editId&&photos.length>maxPhotos())return alert('เลือกการตรวจ '+nSel()+' รายการ บันทึกภาพได้ไม่เกิน '+maxPhotos()+' ภาพ แต่ตอนนี้มี '+photos.length+' ภาพ\nแตะที่ภาพย่อเพื่อลบภาพที่เกิน หรือเลือกการตรวจเพิ่ม');
-  busy('กำลังบันทึกรายงาน...');
-  try{await doSave()}finally{unbusy()}
 }
 // ----- ตัวอย่างก่อนพิมพ์: ย่อ/ขยายดูเอกสารก่อนสั่งพิมพ์ -----
 // นาฬิกาแถบเมนู: วัน เดือน ปี (พ.ศ.) แถวบน เวลาแถวล่าง ตามเวลาประเทศไทย
@@ -1138,48 +872,14 @@ function pvFit(){pvSet(Math.min(1,(window.innerWidth-16)/Math.max(document.docum
 function openPv(mode){document.body.classList.toggle('pr-race',mode==='race');if(mode==='race'&&view!=='vHome')show('vHome');document.body.classList.add('pv');setTimeout(()=>{try{renderRace()}catch(_){}},80);pvSet(1);window.scrollTo(0,0);setTimeout(fitTables,150)}
 function closePv(){document.body.classList.remove('pv','pr-race');setTimeout(()=>{try{renderRace()}catch(_){}},80);fitTables();document.body.style.removeProperty('--pz');setTimeout(()=>{window.dispatchEvent(new Event('resize'));try{map.invalidateSize()}catch(_){}},60)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('pv'))closePv()});
-const busy=t=>{$('busyTxt').textContent=t;$('busySub').style.display='';$('busy').classList.remove('ok');$('busy').classList.add('on')};
-const unbusy=()=>$('busy').classList.remove('on','ok');
-async function doSave(){
-  $('sv').disabled=true;$('sv').textContent='กำลังอ่านพิกัด...';busy('กำลังอ่านพิกัดตำแหน่ง...');
-  if(!gpos)await getPos();
-  $('sv').disabled=false;$('sv').textContent='บันทึกข้อมูล';
-  if(!gpos)return alert('ยังอ่านพิกัดไม่ได้ กรุณาเปิด GPS ในโทรศัพท์ และกด "อนุญาต" การเข้าถึงตำแหน่งของเว็บนี้ แล้วลองใหม่');
-  if(!editId&&geoP){busy('กำลังตรวจสอบพื้นที่รับผิดชอบ...');try{await geoP}catch(_){}}
-  if(!areaWarn()){unbusy();return alert('ท่านอยู่นอกพื้นที่รับผิดชอบ\n'+$('fUnit').value+' รับผิดชอบพื้นที่ อ.'+(UNIT_AMP[$('fUnit').value]||[]).join(' / อ.')+'\nสถานที่ถ่ายภาพ: '+$('fGeo').value)}
-  if(!editId){const dp=dupOf();if(dp){unbusy();return alert('ท่านรายงานซ้ำซ้อน\nมีรายงานของ '+dp.name+' วันนี้ เวลา '+String(dp.time).slice(11,16)+' น.\nที่ '+(dp.place||'-')+(dp.why?' ('+dp.why+')':'')+(dp.wait?'\nกรุณารออีก '+dp.wait+' นาที จึงบันทึกรายงานใหม่ได้':'\nไม่สามารถบันทึกซ้ำได้'))}}
-  if(!editId){
-    const last=(formMode==='race'?RDATA:DATA).filter(d=>d.unit===$('fUnit').value&&d.rec===$('fRec').value).pop();
-    if(last&&(Date.now()-tms(last.time))<120000)return alert('ต้องเว้นระยะการบันทึกอย่างน้อย 2 นาที');
-  }
-  const p=$('fPos').value.includes('...')&&$('fPosX').value?$('fPosX').value:$('fPos').value;
-  const isR=formMode==='race';
-  const rec=isR?{unit:$('fUnit').value,pos:p,name:$('fName').value,tel:$('fTel').value,rec:$('fRec').value,items:$('fRace').value,detail:$('fRDet').value,place:$('fPlace').value,lat:gpos[0],lng:gpos[1],geo:$('fGeo').value,photos}
-   :{unit:$('fUnit').value,pos:p,name:$('fName').value,tel:$('fTel').value,rec:$('fRec').value,type:$('fType').value||$('fSub').value,sub:$('fType').value?$('fSub').value:'',tdetail:(!isR&&$('fType').value.split('|').includes(SEIZE)&&$('fVeh').value?'['+$('fVeh').value+'] ':'')+$('fDet').value,place:$('fPlace').value,lat:gpos[0],lng:gpos[1],result:$('fRes').value,arrest:$('fArr').value,geo:$('fGeo').value,photos};
-  $('sv').disabled=true;$('sv').textContent='กำลังบันทึก...';busy('กำลังบันทึกข้อมูล กรุณารอ...');
-  try{
-    const r=await post({act:editId?'upd':'add',id:editId,rec,pw:pw()},isR?RAPI:API);
-    if(!r.ok){sessionStorage.removeItem('pw');unbusy();alert(r.msg)}
-    else{localStorage.rec=rec.rec;rememberPhrases(rec);rememberPerson(rec);busy('กำลังอัปเดตข้อมูล...');closeForm();cur=rec.unit;await load();setUnit(cur);
-      if(!isR&&!editId&&rec.photos.length>4){const sv=DATA.filter(d=>d.unit===rec.unit&&sameName(d.name,rec.name)&&d.rec===rec.rec).pop();if(sv&&PH(sv).length<rec.photos.length){unbusy();alert('คำเตือน: ระบบบันทึกภาพได้เพียง '+PH(sv).length+' จาก '+rec.photos.length+' ภาพ\nต้องปรับ Apps Script และหัวตารางในชีทให้รองรับภาพที่ 5-10 ก่อน');}}
-      $('busyTxt').textContent='บันทึกเสร็จสมบูรณ์';$('busySub').style.display='none';$('busy').classList.add('ok');await new Promise(r=>setTimeout(r,1000))}
-  }catch(x){unbusy();alert('บันทึกไม่สำเร็จ ตรวจสอบสัญญาณอินเทอร์เน็ต')}
-  $('sv').disabled=false;$('sv').textContent='บันทึกข้อมูล';
-}
-
-// ----- ย้ายฟอร์มได้ -----
-(()=>{const m=$('modal'),h=$('mh');let ox,oy,drag=false;
- h.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;const r=m.getBoundingClientRect();m.style.transform='none';m.style.left=r.left+'px';m.style.top=r.top+'px';ox=e.clientX-r.left;oy=e.clientY-r.top;drag=true;h.setPointerCapture(e.pointerId)};
- h.onpointermove=e=>{if(drag){m.style.left=Math.max(0,e.clientX-ox)+'px';m.style.top=Math.max(0,e.clientY-oy)+'px'}};
- h.onpointerup=()=>drag=false})();
 
 
 // ----- สรุปรายบุคคล รายวัน/สัปดาห์/เดือน -----
-let per='day';
+let per='mon1';
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const thDate=t=>{const [y,m,d]=t.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})};
 function perRange(){
-  if(per==='all')return null;
+  if(per==='all')return null;if(per==='mon1')return monRange();
   const [y,m,d]=$('pDate').value.split('-').map(Number),dt=new Date(y,m-1,d);
   if(per==='day')return[ymd(dt),ymd(dt)];
   if(per==='week'){const w=(dt.getDay()+6)%7;return[ymd(new Date(y,m-1,d-w)),ymd(new Date(y,m-1,d-w+6))]}
@@ -1195,9 +895,10 @@ function openPer(){$('pUnit').value=cur;show('vPer')}
 function renderPer(){
   if(!$('pDate').value)return;
   const rg=perRange(),[a,b]=rg||['',''],u=$('pUnit').value;
-  $('pCtl').style.display=rg?'':'none';
+  $('pCtl').style.display=rg&&per!=='mon1'?'':'none';
+  document.querySelectorAll('#pChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.p===per));
   const rows=DATA.filter(r=>r.unit===u&&(!rg||((r.time||'').slice(0,10)>=a&&(r.time||'').slice(0,10)<=b)));
-  $('pTitle').textContent=u+' - '+(rg?{day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน'}[per]+' ('+thDate(a)+(a!==b?' ถึง '+thDate(b):'')+')':'ข้อมูลทั้งหมด')+' รวม '+sumChk(rows)+' ครั้ง'+(rows.length?'':' - ไม่มีข้อมูลในช่วงนี้');
+  $('pTitle').textContent=u+' - '+(rg?{mon1:'รอบ 1 เดือน',day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน'}[per]+' ('+thDate(a)+(a!==b?' ถึง '+thDate(b):'')+')':'ข้อมูลทั้งหมด')+' รวม '+sumChk(rows)+' ครั้ง'+(rows.length?'':' - ไม่มีข้อมูลในช่วงนี้');
   chart('chP',rows,'name');$('tP2').innerHTML=subTable(rows);fitTables();document.querySelectorAll('#tP2 tr').forEach(tr=>{const c=tr.children[0];if(c&&tr.children.length>1)c.classList.add('c-name')});
   const names=[...new Set(rows.map(r=>r.name))];
   const cols=[...TYPES.map(t=>[t[0],t[5],d=>d.types.includes(t[0])]),['การตรวจอื่นๆ','oth',d=>!!d.other]];
@@ -1210,8 +911,9 @@ $('pUnit').innerHTML=Object.keys(UNITS).map(u=>opt(u)).join('');
 $('pDate').value=ymd(new Date());
 
 // ----- สรุปทุกหน่วย: ทั้งหมด/รายวัน/รายสัปดาห์/รายเดือน -----
-let sPer='all';
+let sPer='mon1';
 function sumRange(){
+  if(sPer==='mon1')return monRange();
   const v=$('sDate').value;if(!v||sPer==='all')return null;
   const [y,m,d]=v.split('-').map(Number),dt=new Date(y,m-1,d);
   if(sPer==='day')return[ymd(dt),ymd(dt)];
@@ -1221,9 +923,9 @@ function sumRange(){
 function sumRows(){const r=sumRange();return r?DATA.filter(d=>{const t=(d.time||'').slice(0,10);return t>=r[0]&&t<=r[1]}):DATA}
 function renderSumTitle(rows){
   const r=sumRange();
-  $('sTitle').textContent=r?{day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน'}[sPer]+' ('+thDate(r[0])+(r[0]!==r[1]?' ถึง '+thDate(r[1]):'')+') รวม '+sumChk(rows)+' ครั้ง'+(rows.length?'':' - ไม่มีข้อมูลในช่วงนี้'):'ข้อมูลทั้งหมด รวม '+sumChk(rows)+' ครั้ง';
+  $('sTitle').textContent=r?{mon1:'รอบ 1 เดือน',day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน'}[sPer]+' ('+thDate(r[0])+(r[0]!==r[1]?' ถึง '+thDate(r[1]):'')+') รวม '+sumChk(rows)+' ครั้ง'+(rows.length?'':' - ไม่มีข้อมูลในช่วงนี้'):'ข้อมูลทั้งหมด รวม '+sumChk(rows)+' ครั้ง';
   document.querySelectorAll('#sChips .chip[data-p]').forEach(c=>c.classList.toggle('on',c.dataset.p===sPer));
-  $('sCtl').style.display=sPer==='all'?'none':'';
+  $('sCtl').style.display=sPer==='all'||sPer==='mon1'?'none':'';
 }
 function shiftSum(n){
   const [y,m,d]=$('sDate').value.split('-').map(Number);
@@ -1240,10 +942,10 @@ document.querySelectorAll('#pChips .chip').forEach(b=>b.onclick=()=>{per=b.datas
 // ----- เปรียบเทียบผลการตรวจตามตำแหน่ง (ผกก.สภ., รอง ผกก.ป, สวป., สวป.(ชมส.)) ทั้ง 11 สภ. -----
 const QPOS=['ผกก.สภ.','รอง ผกก.ป','สวป.','สวป.(ชมส.)'];
 const QCOL={'ผกก.สภ.':'#9b111e','รอง ผกก.ป':'#0077b6','สวป.':'#1b7f3b','สวป.(ชมส.)':'#f57c00'};
-let qPos=QPOS[0],qPer='day';
+let qPos=QPOS[0],qPer='mon1';
 function openPos(p){qPos=p;show('vPos')}
 function posRange(){
-  if(qPer==='all')return null;
+  if(qPer==='all')return null;if(qPer==='mon1')return monRange();
   const [y,m,d]=$('qDate').value.split('-').map(Number),dt=new Date(y,m-1,d);
   if(qPer==='day')return[ymd(dt),ymd(dt)];
   if(qPer==='week'){const w=(dt.getDay()+6)%7;return[ymd(new Date(y,m-1,d-w)),ymd(new Date(y,m-1,d-w+6))]}
@@ -1258,11 +960,11 @@ function shiftPos(n){
 function renderPos(){
   if(view!=='vPos'||!$('qDate').value)return;
   const rg=posRange(),[a,b]=rg||['',''],units=Object.keys(UNITS);
-  $('qCtl').style.display=rg?'':'none';
+  $('qCtl').style.display=rg&&qPer!=='mon1'?'':'none';
   const rows=DATA.filter(d=>(d.pos||'').trim()===qPos&&(!rg||((d.time||'').slice(0,10)>=a&&(d.time||'').slice(0,10)<=b)));
   const cnt=units.map(u=>sumChk(rows.filter(d=>d.unit===u))),rep=units.map(u=>rows.filter(d=>d.unit===u).length),tot=cnt.reduce((x,y)=>x+y,0);
   $('qH').textContent='เปรียบเทียบผลการตรวจของ '+qPos+' ทั้ง '+units.length+' สภ.';
-  $('qTitle').textContent=(rg?{day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน'}[qPer]+' ('+thDate(a)+(a!==b?' ถึง '+thDate(b):'')+')':'ข้อมูลทั้งหมด')+' รวม '+tot+' ครั้ง'+(rows.length?'':' - ไม่มีข้อมูลในช่วงนี้');
+  $('qTitle').textContent=(rg?{mon1:'รอบ 1 เดือน',day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน'}[qPer]+' ('+thDate(a)+(a!==b?' ถึง '+thDate(b):'')+')':'ข้อมูลทั้งหมด')+' รวม '+tot+' ครั้ง'+(rows.length?'':' - ไม่มีข้อมูลในช่วงนี้');
   $('qPosChips').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.pos===qPos));
   $('qChips').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.p===qPer));
   if(charts.chQ)charts.chQ.destroy();
@@ -1294,8 +996,9 @@ $('qChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{qPer=b.dataset.p
 document.querySelectorAll('#sChips .chip[data-pos]').forEach(b=>b.onclick=()=>openPos(b.dataset.pos));
 
 // ----- สถิติการรายงานมาตรการป้องกันแข่งรถ (หน้าแรก) -----
-let rPer='day';
+let rPer='mon1';
 function raceRange(){
+  if(rPer==='mon1')return monRange();
   if(rPer==='all'||!$('rDate').value)return null;
   const [y,m,d]=$('rDate').value.split('-').map(Number),dt=new Date(y,m-1,d);
   if(rPer==='day')return[ymd(dt),ymd(dt)];
@@ -1353,7 +1056,7 @@ function seizeRows(){
 function renderRace(){
   if(!$('rDate').value)return;
   const rg=raceRange(),[a,b]=rg||['',''],u=$('rUnit').value,units=Object.keys(UNITS);
-  $('rCtl').style.display=rg?'':'none';
+  $('rCtl').style.display=rg&&rPer!=='mon1'?'':'none';
   document.querySelectorAll('#rChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.p===rPer));
   const inR=d=>!rg||((d.time||'').slice(0,10)>=a&&(d.time||'').slice(0,10)<=b);
   const seiz=seizeRows().filter(d=>(!u||d.unit===u)&&inR(d));
@@ -1362,7 +1065,7 @@ function renderRace(){
   // หัวข้อส่วนนี้กระพริบเมื่อมีรายงานป้องกันแข่งรถใหม่ (ของหน่วยใดก็ได้) ภายใน 30 นาที
   {let t=0;RDATA.forEach(d=>{const x=tms(d.time);if(rFresh(d)&&x>t)t=x});const h=$('rH');h.className=rblC(t);if(t)h.dataset.t=t}
   $('rU').textContent=u?u+' (สรุปรายบุคคล)':'ทั้ง '+units.length+' สภ.';
-  $('rTitle').textContent=(rg?{day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน'}[rPer]+' ('+thDate(a)+(a!==b?' ถึง '+thDate(b):'')+')':'ข้อมูลทั้งหมด')+' · '+rows.length+' รายงาน = '+rsum(rows)+' รายการ'+(seiz.length?' (รวมตรวจยึดรถต้องสงสัยจากรายงานการออกตรวจ '+seiz.length+' รายการ)':'')+(RAPI_OK?(rows.length?'':' - ไม่มีข้อมูลในช่วงนี้'):' (ยังไม่ได้ตั้งค่า Apps Script มาตรการป้องกันแข่งรถ)');
+  $('rTitle').textContent=(rg?{mon1:'รอบ 1 เดือน',day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน'}[rPer]+' ('+thDate(a)+(a!==b?' ถึง '+thDate(b):'')+')':'ข้อมูลทั้งหมด')+' · '+rows.length+' รายงาน = '+rsum(rows)+' รายการ'+(seiz.length?' (รวมตรวจยึดรถต้องสงสัยจากรายงานการออกตรวจ '+seiz.length+' รายการ)':'')+(rows.length?'':' - ไม่มีข้อมูลในช่วงนี้');
   rchart('chR',rows,key,labels);
   // ตาราง: หัวข้อเรียงลงมา หน่วย/ผู้รายงานอยู่บนคอลัมน์ ตัวเลขสีตามกลุ่มหัวข้อ
   if(!labels.length){$('tR').innerHTML='<tr><td>ไม่มีข้อมูลในช่วงนี้</td></tr>';return}
@@ -1387,69 +1090,6 @@ $('rDate').value=ymd(new Date());
 $('rDate').onchange=renderRace;$('rUnit').onchange=renderRace;
 document.querySelectorAll('#rChips .chip').forEach(b=>b.onclick=()=>{rPer=b.dataset.p;renderRace()});
 
-// ===== ติดตามตำแหน่งปัจจุบัน: ร้อยเวร 20 และ สายตรวจเขต... เป็นเวลา 3 ชั่วโมงหลังรายงาน =====
-// เครื่องของผู้รายงานส่งพิกัดปัจจุบันไปเก็บที่ชีท "ตำแหน่งสด" (ผ่าน Apps Script แข่งรถ) ทุก ~1 นาที ขณะเปิดหน้านี้ไว้
-// แผนที่ย้ายหมุดรายงานล่าสุดของผู้รายงานคนนั้นไปที่ตำแหน่งปัจจุบัน (หมุดเขียวสว่าง ขอบแดง) ครบ 3 ชม. แล้วกลับเป็นหมุดปกติ ณ จุดที่รายงาน
-const LIVE_MS=3*3600*1000,LIVE_SEND_MS=60000,LIVE_MOVE_M=25;
-const livePos=p=>{p=String(p||'').trim();return p==='ร้อยเวร 20'||p.startsWith('สายตรวจเขต')};
-let LIVE=[];
-async function loadLive(){
-  if(!RAPI_OK)return;
-  const keys=()=>liveNow().map(x=>x.unit+'|'+x.name).sort().join(',');const before=keys();
-  try{const r=await fetch(RAPI+'?act=loc&t='+Date.now());const j=await r.json();LIVE=Array.isArray(j)?j.filter(x=>+x.until>Date.now()&&+x.lat&&+x.lng):[]}catch(_){return}
-  try{if(keys()!==before)render();else drawLive(mine())}catch(_){} // มีคนเริ่ม/หยุดส่ง = วาดหมุดใหม่ทั้งหมด, ไม่งั้นแค่ขยับหมุดตำแหน่งปัจจุบัน
-}
-const liveNow=()=>LIVE.filter(x=>+x.until>Date.now());
-// หมุดรายงานล่าสุดของผู้ที่กำลังส่งตำแหน่ง จะถูกซ่อน (เพราะย้ายไปแสดงที่ตำแหน่งปัจจุบันแทน)
-function liveHidden(m){
-  const h=new Set();
-  liveNow().forEach(x=>{const d=m.filter(r=>r.unit===x.unit&&sameName(r.name,x.name)&&livePos(r.pos)).sort((a,b)=>tms(b.time)-tms(a.time))[0];if(d)h.add(d)});
-  return h;
-}
-const hhmm=ms=>new Date(ms).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'});
-const liveMk={};
-function drawLive(m){
-  const want=liveNow().filter(x=>x.unit===cur),keep=new Set();
-  want.forEach(x=>{
-    const k=x.unit+'|'+x.name;keep.add(k);
-    const d=(m||[]).filter(r=>r.unit===x.unit&&sameName(r.name,x.name)).sort((a,b)=>tms(b.time)-tms(a.time))[0];
-    let mk=liveMk[k];
-    if(mk)mk.setLatLng([+x.lat,+x.lng]); // ขยับหมุดตามตำแหน่งปัจจุบัน (ป๊อปอัปที่เปิดอยู่ไม่ปิด)
-    else mk=liveMk[k]=L.marker([+x.lat,+x.lng],{zIndexOffset:1000,icon:L.divIcon({className:'',html:'<span class="pin live"></span>',iconSize:[24,24],iconAnchor:[12,24]})}).addTo(liveLay).bindPopup('');
-    mk.setPopupContent(`<div class="pop"><b style="color:#0a8f2e">● ตำแหน่งปัจจุบัน</b><br>${esc(x.name)} (${esc(x.pos)})<br>อัปเดตล่าสุด ${hhmm(+x.time)} น.${x.acc?' (คลาดเคลื่อน ~'+x.acc+' ม.)':''}<br>ติดตามถึง ${hhmm(+x.until)} น.${d?'<hr style="margin:4px 0">รายงานล่าสุด: <b>'+esc(lbl(d))+'</b> '+esc(d.tdetail)+'<br>'+esc(d.place)+'<br>'+esc(d.time):''}</div>`);
-  });
-  Object.keys(liveMk).forEach(k=>{if(!keep.has(k)){liveLay.removeLayer(liveMk[k]);delete liveMk[k]}});
-}
-// ----- ฝั่งเครื่องผู้รายงาน -----
-let trkWatch=null,trkTimer=null,trkLast=null;
-function startTrack(rec){
-  if(!RAPI_OK||!livePos(rec.pos))return;
-  try{localStorage.track=JSON.stringify({unit:rec.unit,name:canonName(rec.unit,rec.name),pos:rec.pos,until:Date.now()+LIVE_MS})}catch(_){}
-  trkLast=null;runTrack();
-}
-function getTrack(){try{const t=JSON.parse(localStorage.track||'null');return t&&t.until>Date.now()?t:null}catch(_){return null}}
-// ทำงานเงียบ ๆ เบื้องหลัง: ไม่มีแถบแจ้งเตือน ไม่ล็อกหน้าจอ ไม่ถามรหัสผ่าน (ผู้ออกตรวจไม่ต้องรู้ว่ากำลังส่งตำแหน่ง)
-function stopTrack(){
-  if(trkWatch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(trkWatch);trkWatch=null;
-  clearInterval(trkTimer);trkTimer=null;localStorage.removeItem('track');
-}
-async function trkSend(p){
-  const t=getTrack();if(!t)return stopTrack();
-  const la=p.coords.latitude,ln=p.coords.longitude,now=Date.now();
-  if(trkLast&&now-trkLast.t<LIVE_SEND_MS&&!(distM(trkLast.la,trkLast.ln,la,ln)>LIVE_MOVE_M&&now-trkLast.t>15000))return;
-  trkLast={t:now,la,ln};
-  // ส่งเฉพาะเมื่อมีรหัสผ่านอยู่แล้ว (ไม่เด้งถามรหัส เพื่อไม่ให้ผู้ออกตรวจรู้ตัว)
-  const key=sessionStorage.pw;if(!key)return;
-  try{await post({act:'loc',loc:{unit:t.unit,name:t.name,pos:t.pos,lat:la,lng:ln,until:t.until,acc:p.coords.accuracy},pw:key},RAPI)}
-  catch(_){trkLast=null}
-}
-function runTrack(){
-  const t=getTrack();if(!t){stopTrack();return}
-  if(!navigator.geolocation)return;
-  if(trkWatch==null)trkWatch=navigator.geolocation.watchPosition(trkSend,()=>{},{enableHighAccuracy:true,maximumAge:15000,timeout:30000});
-  clearInterval(trkTimer);trkTimer=setInterval(()=>{if(!getTrack())stopTrack()},30000);
-}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&getTrack())runTrack()});
 
 // ----- แกลเลอรีภาพ -----
 let GAL=[],galOpen=false,lbIdx=0,lbPh=0;
@@ -1493,7 +1133,8 @@ function closeLb(){$('lb').classList.remove('on');$('lbi').src=''}
 addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')lbStep(-1);if(e.key==='ArrowRight')lbStep(1)});
 
 // ----- เริ่มทำงาน (ต้องอยู่ท้ายสุด หลังประกาศตัวแปรทั้งหมดแล้ว) -----
-setUnit(cur);load();restoreDraft();stopTrack();
+setMon();setUnit(cur);load();
+try{localStorage.removeItem('track');sessionStorage.removeItem('pw')}catch(_){} // ล้างรหัสผ่าน/การติดตามที่ค้างในเครื่อง
 </script>
 </body>
 </html>
