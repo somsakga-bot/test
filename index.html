@@ -647,7 +647,7 @@ function renderNote(){
   if(!f1||f1>MON[0])miss.push('การออกตรวจ '+(f1?'มีตั้งแต่ '+thDate(f1):'ไม่มีข้อมูล'));
   if(!f2||f2>MON[0])miss.push('ป้องกันแข่งรถ '+(f2?'มีตั้งแต่ '+thDate(f2):'ไม่มีข้อมูล'));
   n.className='closed';
-  n.innerHTML='ปิดรับรายงานแล้ว - แสดงผลจากข้อมูลที่อยู่ใน Google Sheet เท่านั้น<small>ช่วงสรุป '+monTxt()+(miss.length?' · ข้อมูลในชีทไม่ครบทั้งช่วง: '+miss.join(' / '):'')+'</small>';
+  n.innerHTML='ปิดรับรายงานแล้ว - แสดงผลจากข้อมูลที่อยู่ใน Google Sheet เท่านั้น<small>ช่วงสรุป '+monTxt()+(miss.length?' · ข้อมูลครบทั้งเดือน: '+miss.join(' / '):'')+'</small>';
 }
 function renderMon(){
   if(view!=='vMon')return;
