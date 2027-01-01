@@ -303,7 +303,7 @@ body.pr-race #tRbox{overflow:visible}
   <section class="s-map"><h2 style="text-align:center">ผลการปฏิบัติของผู้รายงานทุกคน</h2>
     <div class="noprint ctl2" style="margin-bottom:8px"><select id="mUnit" aria-label="เลือกหน่วย"></select><select id="mSort" aria-label="เรียงลำดับ"><option value="tot">เรียงตามผลรวมมากไปน้อย</option><option value="unit">เรียงตาม สภ.</option><option value="days">เรียงตามจำนวนวันที่รายงาน</option></select></div>
     <div class="scr" style="overflow:auto"><table id="tMP" class="tmon"></table></div>
-    <p class="hint">ผลการตรวจ = จำนวนรายการตรวจที่นับผล (22 รายการ + การตรวจอื่นๆ) ใช้เกณฑ์เดียวกับหน้าอื่น ส่วนป้องกันแข่งรถนับจากรายงานป้องกันแข่งรถเท่านั้น</p>
+    <p class="hint">ผลการตรวจ = จำนวนรายการตรวจที่นับผล (22 รายการ + การตรวจอื่นๆ) ใช้เกณฑ์เดียวกับหน้าอื่น ส่วนป้องกันแข่งรถนับจากรายงานป้องกันแข่งรถเท่านั้น การตรวจยึดรถที่รายงานทั้งสองช่องทางนับครั้งเดียว</p>
     <div class="noprint ctl2" style="margin-top:12px"><button type="button" class="b-blue" onclick="openPv()">พิมพ์รายงาน</button></div>
   </section>
 </div>
@@ -669,12 +669,21 @@ function renderNote(){
   n.className='closed';
   n.innerHTML='ปิดรับรายงานแล้ว - แสดงผลจากข้อมูลที่อยู่ใน Google Sheet เท่านั้น<small>ช่วงสรุป '+monTxt()+(miss.length?' · ข้อมูลครบทั้งเดือน: '+miss.join(' / '):'')+'</small>';
 }
+// ตรวจยึดรถที่รายงานทั้งรายงานออกตรวจและรายงานแข่งรถ (คนเดียวกัน ห่างไม่เกิน 2 ชม.) ในยอดรวมให้นับฝั่งแข่งรถครั้งเดียว
+function seizeDupRows(D,R){
+  const used=new Set();
+  return new Set(D.filter(d=>d.types.includes(SEIZE)&&TNAMES.includes(SEIZE)).filter(d=>{
+    const v=vehOf(d);
+    const m=R.find(r=>!used.has(r)&&r.unit===d.unit&&sq(r.name)===sq(d.name)&&Math.abs(tms(r.time)-tms(d.time))<=SEIZE_DUP_MS&&r.ritems.some(k=>v?k==='การตรวจยึด › '+v:k.startsWith('การตรวจยึด')));
+    if(m)used.add(m);return !!m;
+  }));
+}
 function renderMon(){
   if(view!=='vMon')return;
-  const D=DATA.filter(inMon),R=RDATA.filter(inMon),units=Object.keys(UNITS);
+  const D=DATA.filter(inMon),R=RDATA.filter(inMon),units=Object.keys(UNITS),DUPS=seizeDupRows(D,RDATA);
   // รวมผลรายบุคคล (แยกตาม สภ. + ชื่อ)
   const P=new Map(),get=d=>{const k=d.unit+'|'+d.name;let p=P.get(k);if(!p)P.set(k,p={unit:d.unit,name:d.name,rep:0,chk:0,race:0,days:new Set(),pos:{},top:{}});p.days.add(dOf(d));const q=String(d.pos||'').trim();if(q)p.pos[q]=(p.pos[q]||0)+1;return p};
-  D.forEach(d=>{const p=get(d);p.rep++;p.chk+=chk(d);d.types.concat(d.other||[]).forEach(t=>{if(t)p.top[t]=(p.top[t]||0)+1})});
+  D.forEach(d=>{const p=get(d);p.rep++;p.chk+=chk(d)-(DUPS.has(d)?1:0);d.types.concat(d.other||[]).forEach(t=>{if(t)p.top[t]=(p.top[t]||0)+1})});
   R.forEach(d=>{const p=get(d);p.rep++;p.race+=rchk(d);d.ritems.forEach(t=>{const k='แข่งรถ: '+t;p.top[k]=(p.top[k]||0)+1})});
   const all=[...P.values()];all.forEach(p=>p.tot=p.chk+p.race);
   const N=x=>x.toLocaleString('th-TH'),sum=(a,k)=>a.reduce((x,y)=>x+y[k],0),rank=(list,v)=>1+list.filter(x=>x>v).length;
