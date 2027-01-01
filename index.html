@@ -581,7 +581,6 @@ function vehOf(d){
   if(/รถยนต์|กระบะ|เก๋ง|รถตู้|รถบรรทุก|รถเอสยูวี|SUV/i.test(x))return 'รถยนต์';
   return '';
 }
-const RACE_PIN='#ffe100'; // สีหมุดรายงานป้องกันแข่งรถ
 const pcol=d=>{if(!d.types.length)return GCOL.oth;const t=TYPES.find(x=>x[0]===d.types[0]);return t?GCOL[t[5]]:'#6c757d'};
 const chk=d=>d.types.filter(t=>TNAMES.includes(t)).length+(d.other?1:0);
 const sumChk=rows=>rows.reduce((a,d)=>a+chk(d),0); // ผลรวม = 18 รายการ + การตรวจอื่นๆ
@@ -636,7 +635,7 @@ const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Worl
 const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'OSM'});
 L.control.layers({'ภาพดาวเทียม':sat,'แผนที่ถนน':osm}).addTo(map);
 lay=L.layerGroup().addTo(map);const liveLay=L.layerGroup().addTo(map);
-$('mapLg').innerHTML=[['org','การอบรมปล่อยแถวสายตรวจ'],['blue','ตรวจจุดเสี่ยง (ธนาคาร ร้านทอง ปั๊มน้ำมัน ฯลฯ)'],['dred','จุดตรวจ ว.43 / จุดสกัด'],['grn','stop walk & talk / ว.10 / cctv / ประวัติกลุ่มเสี่ยง / ยึดรถ / ปิดล้อม'],['pur','ตีวงสุรา'],['pink','ประชุมวิเคราะห์อาชญากรรม'],['fac','เฝ้าระวังโรงงาน 105 / 106'],['pit','บ่อขยะ/บ่อดิน/บ่อร้าง'],['sym','ตรวจสัมพันธ์'],['oth','การตรวจอื่นๆ']].map(([g,t])=>`<span><i style="background:${GCOL[g]}"></i>${t}</span>`).join('')+`<span><i style="background:${RACE_PIN}"></i>มาตรการป้องกันแข่งรถ</span>`+'<span class="mnote">(แผนที่แสดงหมุดย้อนหลัง 3 วัน)</span>';
+$('mapLg').innerHTML=[['org','การอบรมปล่อยแถวสายตรวจ'],['blue','ตรวจจุดเสี่ยง (ธนาคาร ร้านทอง ปั๊มน้ำมัน ฯลฯ)'],['dred','จุดตรวจ ว.43 / จุดสกัด'],['grn','stop walk & talk / ว.10 / cctv / ประวัติกลุ่มเสี่ยง / ยึดรถ / ปิดล้อม'],['pur','ตีวงสุรา'],['pink','ประชุมวิเคราะห์อาชญากรรม'],['fac','เฝ้าระวังโรงงาน 105 / 106'],['pit','บ่อขยะ/บ่อดิน/บ่อร้าง'],['sym','ตรวจสัมพันธ์'],['oth','การตรวจอื่นๆ']].map(([g,t])=>`<span><i style="background:${GCOL[g]}"></i>${t}</span>`).join('')+'<span class="mnote">(แผนที่แสดงหมุดย้อนหลัง 3 วัน)</span>';
 
 function doFocus(){if(!latestFocus)return;focusId=latestFocus.id;map.setView([latestFocus.la,latestFocus.ln],15)}
 const BACK_HTML='<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ย้อนกลับ';
@@ -652,28 +651,6 @@ async function load(){
   try{const r=await fetch(API+'?t='+Date.now());DATA=await r.json();DATA.forEach(d=>{d.tel=fixTel(d.tel);norm(d)});clusterNames();applySymEx()}catch(e){DATA=[]}
   try{const rd=await rp;RDATA=Array.isArray(rd)?rd:[];RDATA.forEach(d=>{d.tel=fixTel(d.tel);rnorm(d);d.name=canonName(d.unit,d.name)})}catch(e){RDATA=[]}
   render()}
-// ----- อัปเดตข้อมูลเองทุก 1 นาที (วาดหน้าใหม่เฉพาะเมื่อข้อมูลเปลี่ยน) -----
-let autoBusy=false,autoSig='';
-const uiBusy=()=>document.hidden||getComputedStyle($('modal')).display!=='none'||!!(map._popup&&map._popup.isOpen());
-async function autoRefresh(){
-  if(autoBusy||uiBusy())return;
-  autoBusy=true;
-  try{
-    const d0=DATA,r0=RDATA,get=u=>fetch(u+'?t='+Date.now()).then(r=>r.json()).catch(()=>null);
-    const [a,b]=await Promise.all([get(API),RAPI_OK?get(RAPI):null]);
-    // ถ้าระหว่างรอมีการโหลดใหม่ หรือผู้ใช้เปิดฟอร์ม/ป๊อปอัป ให้รอรอบถัดไป
-    if(d0!==DATA||r0!==RDATA||uiBusy())return;
-    const okA=Array.isArray(a),okB=Array.isArray(b),sig=JSON.stringify([okA?a:null,okB?b:null]);
-    if((!okA&&!okB)||sig===autoSig)return;
-    autoSig=sig;
-    // โหลดไม่สำเร็จฝั่งไหน ให้คงข้อมูลเดิมของฝั่งนั้นไว้
-    if(okA){DATA=a;DATA.forEach(d=>{d.tel=fixTel(d.tel);norm(d)});clusterNames();applySymEx()}
-    if(okB){RDATA=b;RDATA.forEach(d=>{d.tel=fixTel(d.tel);rnorm(d);d.name=canonName(d.unit,d.name)})}
-    render();
-  }catch(e){console.warn('autoRefresh',e)}finally{autoBusy=false}
-}
-setInterval(autoRefresh,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoRefresh()});
 const post=(b,url)=>fetch(url||API,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
 const pw=()=>sessionStorage.pw||(sessionStorage.pw=prompt('กรอกรหัสผ่านผู้บันทึกข้อมูล')||'');
 
@@ -697,13 +674,6 @@ function render(){
     const ph=PH(d).map(p=>`<a href="${esc(p)}" target="_blank"><img src="${esc(p)}"></a>`).join('');
     L.marker([la,ln],{icon:L.divIcon({className:'',html:'<span class="pin'+(pb?' pinblink" data-t="'+esc(d.time):'')+'" style="--pc:'+pcol(d)+'"></span>',iconSize:[20,20],iconAnchor:[10,20]})}).addTo(lay)
      .bindPopup(`<div class="pop"><b>${esc(lbl(d))}</b> ${esc(d.tdetail)}<br>${esc(d.name)} (${esc(d.pos)})<br>${esc(d.place)}<br>${d.geo?'สถานที่ถ่ายภาพ: '+esc(d.geo)+'<br>':''}${esc(d.time)}<br>ผลตรวจ: ${esc(d.result)||'-'}<br>จับกุม: ${esc(d.arrest)||'-'}<br>${ph}</div>`)});
-  // หมุดสีเหลือง: รายงานมาตรการป้องกันแข่งรถ (กระพริบ 30 นาที แสดงย้อนหลัง 3 วัน)
-  RDATA.filter(d=>d.unit===cur).forEach(d=>{if(!+d.lat||!+d.lng)return;const t=tms(d.time);if(t&&Date.now()-t>3*864e5)return;
-    const pb=pinFresh(d.time);
-    if(pb&&(!latest||t>=tms(latest.time)))latest={id:d.id,time:d.time,lat:+d.lat,lng:+d.lng};
-    const ph=PH(d).map(p=>`<a href="${esc(p)}" target="_blank"><img src="${esc(p)}"></a>`).join('');
-    L.marker([+d.lat,+d.lng],{zIndexOffset:500,icon:L.divIcon({className:'',html:'<span class="pin'+(pb?' pinblink" data-t="'+esc(d.time):'')+'" style="--pc:'+RACE_PIN+'"></span>',iconSize:[20,20],iconAnchor:[10,20]})}).addTo(lay)
-     .bindPopup(`<div class="pop"><b>${esc(lbl(d))}</b> ${esc(d.tdetail)}<br>${esc(d.name)} (${esc(d.pos)})<br>${esc(d.place)}<br>${d.geo?'สถานที่ถ่ายภาพ: '+esc(d.geo)+'<br>':''}${esc(d.time)}<br>${ph}</div>`)});
   latestFocus=latest?{id:latest.id,la:+latest.lat,ln:+latest.lng}:null;
   if(latestFocus&&view==='vHome'&&focusId!==latestFocus.id)doFocus();
   // กราฟสถิติผู้รายงาน: เฉพาะผู้รายงานของวันที่ปัจจุบัน (เวลาไทย)
